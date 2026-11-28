@@ -1,13 +1,65 @@
 # Trigger.dev
 
-> Trigger.dev is an open source background jobs framework that lets you write reliable workflows in plain async code. Run long-running AI tasks, handle complex background jobs, and build AI agents with built-in queuing, automatic retries, and real-time monitoring. No timeouts, elastic scaling, and zero infrastructure management required.
+> Build and run durable AI agents and workflows in TypeScript. Long-running tasks with retries, queues, webhooks, observability, and elastic scaling. Open source and self-hostable.
 
 - [Trigger.dev docs](https://trigger.dev/docs/introduction.md): Build and run durable AI agents and workflows in TypeScript. Long-running tasks with retries, queues, webhooks, observability, and elastic scaling. Open source and self-hostable.
-- [Quick start: add Trigger.dev to your project](https://trigger.dev/docs/quick-start.md): Set up Trigger.dev in your existing project in under 3 minutes. Install the SDK, create your first background task, and trigger it from your code.
+- [Quick start: add Trigger.dev to your project](https://trigger.dev/docs/quick-start.md): Set up Trigger.dev in your existing project in under 3 minutes. Install the SDK, create your first task, and trigger it from your code.
 - [Manual setup](https://trigger.dev/docs/manual-setup.md): How to manually setup Trigger.dev in your project.
-- [Video walkthrough](https://trigger.dev/docs/video-walkthrough.md): Go from zero to a working task in your Next.js app in 10 minutes.
 - [How Trigger.dev works](https://trigger.dev/docs/how-it-works.md): Understand how Trigger.dev runs durable AI agents and workflows.
 - [Limits](https://trigger.dev/docs/limits.md): There are some hard and soft limits that you might hit.
+- [AI Agents](https://trigger.dev/docs/ai-chat/overview.md): Durable multi-turn AI chats — one Trigger.dev task per conversation, surviving refreshes, deploys, and crashes.
+- [Quick Start](https://trigger.dev/docs/ai-chat/quick-start.md): Define an agent, authorize chat sessions on your server, and stream responses into a React frontend.
+- [Migrate from an AI SDK route handler](https://trigger.dev/docs/ai-chat/migrating-from-a-route-handler.md): Move an existing useChat + streamText chat app to chat.agent — what stays identical, what you delete, and a prompt you can hand to a coding agent.
+- [Anatomy of an agent](https://trigger.dev/docs/ai-chat/anatomy.md): The three parts of a chat agent — the agent task that runs the turn loop, the durable session that carries messages, and the frontend transport — what each does and where it's documented.
+- [Backend](https://trigger.dev/docs/ai-chat/backend.md): Three approaches to building your chat backend — chat.agent(), session iterator, or raw task primitives.
+- [Lifecycle hooks](https://trigger.dev/docs/ai-chat/lifecycle-hooks.md): Hook into every stage of a chat agent's run: preload, turn start, turn complete, suspend, resume, and more.
+- [Tools](https://trigger.dev/docs/ai-chat/tools.md): Declare tools on chat.agent so toModelOutput survives across turns, get them back typed in run(), and type your messages from them.
+- [Frontend](https://trigger.dev/docs/ai-chat/frontend.md): Transport setup, session management, client data, and frontend patterns for AI Chat.
+- [Server-Side Chat](https://trigger.dev/docs/ai-chat/server-chat.md): Use AgentChat to interact with chat agents from server-side code — tasks, webhooks, scripts, or other agents.
+- [Sessions](https://trigger.dev/docs/ai-chat/sessions.md): A Session is a stateful execution of an agent, with two-way streaming and durable compute. A single Session can have multiple runs associated with it.
+- [Side channels](https://trigger.dev/docs/ai-chat/side-channels.md): Named, durable stream pairs on a Session, separate from the chat transcript. A side channel outlives a single run, is shared across runs, and its input does not wake a run.
+- [chat.local](https://trigger.dev/docs/ai-chat/chat-local.md): Typed, run-scoped data accessible from hooks, run(), tools, and subtasks. Survives across turns, auto-cleared between runs, auto-hydrated into subtasks.
+- [Types](https://trigger.dev/docs/ai-chat/types.md): TypeScript types for AI Agents, UI messages, and the frontend transport.
+- [Custom agents](https://trigger.dev/docs/ai-chat/custom-agents.md): Build chat agents without chat.agent()'s managed lifecycle: register with chat.customAgent(), then drive turns with the createSession iterator or a hand-rolled loop.
+- [How the AI Agents SDK works](https://trigger.dev/docs/ai-chat/how-it-works.md): End-to-end mechanics of a chat.agent turn: the two durable channels per session, the long-lived task that reads and writes them, and how a chat survives refreshes, deploys, and idle gaps.
+- [Prompts](https://trigger.dev/docs/ai/prompts.md): Define prompt templates as code, version them on deploy, and override from the dashboard without redeploying.
+- [LLM observability](https://trigger.dev/docs/ai/observability.md): Capture Vercel AI SDK calls in a task as spans in the run trace, with model, token usage, cost, and latency. Link calls to prompt versions and query usage across runs.
+- [Fast starts](https://trigger.dev/docs/ai-chat/fast-starts.md): Two ways to cut first-turn TTFC: Preload eagerly triggers the run before the first message; Head Start runs step 1 in your warm server while the agent boots in parallel.
+- [Compaction](https://trigger.dev/docs/ai-chat/compaction.md): Automatic context compaction to keep long conversations within token limits.
+- [Prompt caching](https://trigger.dev/docs/ai-chat/prompt-caching.md): Cache the stable prefix of your agent's prompt with Anthropic prompt caching to cut token cost and latency on every turn.
+- [Pending Messages](https://trigger.dev/docs/ai-chat/pending-messages.md): Inject user messages mid-execution to steer agents between tool-call steps.
+- [Background injection](https://trigger.dev/docs/ai-chat/background-injection.md): Inject context from background work into the agent's conversation: self-review, RAG augmentation, or any async analysis.
+- [Actions](https://trigger.dev/docs/ai-chat/actions.md): Custom commands sent from the frontend that mutate chat state without consuming a turn: undo, rollback, edit, regenerate.
+- [Transcript storage](https://trigger.dev/docs/ai-chat/transcript-storage.md): Where a chat.agent conversation is kept: the UIMessages the runtime saves, the platform default, reading history back, and bringing your own database through the TranscriptStorage adapter.
+- [Migrate from hydrateMessages to transcript storage](https://trigger.dev/docs/ai-chat/migrating-from-hydrate-messages.md): Move a chat.agent that persists its own history through hydrateMessages onto a TranscriptStorage: map your tables, implement load and save, decide whether you need loadContext, and delete the recovery and compaction code you no longer own.
+- [Error handling](https://trigger.dev/docs/ai-chat/error-handling.md): How errors flow through chat.agent — stream errors, hook errors, run failures — and how to recover.
+- [Channels (chat frontends)](https://trigger.dev/docs/webhooks/channels.md): Point Slack (or any chat surface) at an agent: messages become turns and replies post back.
+- [Slack agents](https://trigger.dev/docs/webhooks/slack.md): Turn a chat.agent into a Slack agent: users message it in Slack, it shows its status while it works, streams its reply with its tool calls as a plan, asks for approvals, and stops on Slack's stop button.
+- [Linear agents](https://trigger.dev/docs/webhooks/linear.md): Turn a chat.agent into a Linear agent: assign it an issue or @mention it, and it works the issue inside Linear's agent session UI.
+- [Human-in-the-loop over a channel](https://trigger.dev/docs/webhooks/human-in-the-loop.md): Pause an agent mid-turn to get a human decision from the channel (Slack approve/deny), then resume with the answer.
+- [Sub-Agents](https://trigger.dev/docs/ai-chat/patterns/sub-agents.md): Delegate work to durable sub-agents from a parent agent's tool calls, and stream each sub-agent's work to the frontend as it happens.
+- [Version upgrades](https://trigger.dev/docs/ai-chat/patterns/version-upgrades.md): Gracefully migrate chat agents to a new deployment using chat.requestUpgrade(), chat.endAndContinue(), and the continuation mechanism.
+- [Database persistence for chat](https://trigger.dev/docs/ai-chat/patterns/database-persistence.md): Split conversation state and live session metadata across hooks — preload, turn start, turn complete — without tying the pattern to a specific ORM or schema.
+- [Persistence and replay](https://trigger.dev/docs/ai-chat/patterns/persistence-and-replay.md): How chat.agent rebuilds conversation history at run boot — the transcript storage's persisted conversation plus session.out replay, and what changes when your app owns the model's context.
+- [Branching conversations](https://trigger.dev/docs/ai-chat/patterns/branching-conversations.md): Persist an active conversation branch and use transcript storage and actions to switch the agent's context.
+- [Code execution sandbox](https://trigger.dev/docs/ai-chat/patterns/code-sandbox.md): Warm an isolated sandbox on each chat turn, run an AI SDK executeCode tool, and tear down right before the run suspends — using chat.agent hooks and chat.local.
+- [Human-in-the-loop](https://trigger.dev/docs/ai-chat/patterns/human-in-the-loop.md): Ask users to choose an option or approve a tool call, then continue the agent with their response.
+- [Manage tool permissions](https://trigger.dev/docs/ai-chat/patterns/tool-permissions.md): Build permission flows for the tools your agents use: connections, grants, and long waits for human approval.
+- [Tool permissions in a chat](https://trigger.dev/docs/ai-chat/patterns/tool-permissions-chat.md): Check the user's grants before each tool call in a chat.agent, ask with approve once, always allow and deny buttons when there's no grant, and let users revoke grants.
+- [Tool permissions outside a chat](https://trigger.dev/docs/ai-chat/patterns/tool-permissions-outside-chat.md): Check the user's grants in a task, pause with a wait token when there's none, and resume once the user approves, even days later.
+- [Tool result auditing](https://trigger.dev/docs/ai-chat/patterns/tool-result-auditing.md): Find new tool results before they merge into chat history, and deduplicate audit writes with a durable idempotency key.
+- [Large payloads in chat.agent](https://trigger.dev/docs/ai-chat/patterns/large-payloads.md): Why a single chunk on the chat stream is capped at ~1 MiB, what error you'll see, and how to work around it with ID references.
+- [Agent Skills](https://trigger.dev/docs/ai-chat/patterns/skills.md): Ship reusable capabilities (folders with SKILL.md + scripts) that a chat agent discovers and invokes on demand.
+- [OOM resilience](https://trigger.dev/docs/ai-chat/patterns/oom-resilience.md): Recover from out-of-memory errors mid-turn by automatically retrying the failed turn on a larger machine — without losing the in-flight user message or re-processing completed turns.
+- [Recovery boot](https://trigger.dev/docs/ai-chat/patterns/recovery-boot.md): Recover from cancel-mid-stream, crashes, and OOM kills with full conversational context. The smart default Just Works; the onRecoveryBoot hook is the override path for advanced policies.
+- [Trusted edge signals](https://trigger.dev/docs/ai-chat/patterns/trusted-edge-signals.md): How to safely deliver server-trusted signals (bot scores, JA4, ASN, ReCAPTCHA verdicts) to a chat.agent run via an edge proxy.
+- [Redact chat content from traces](https://trigger.dev/docs/ai-chat/patterns/redacting-telemetry.md): Stop a chat agent recording user messages and clientData on its spans, turn off AI SDK prompt and response recording, or redact span content with a span processor before it leaves the worker.
+- [Native compaction & provider fallback](https://trigger.dev/docs/ai-chat/patterns/native-compaction.md): Persist provider-native compaction (Anthropic context editing, OpenAI stored responses) across chat.agent turns so history is never re-sent, and fall back between providers without losing the conversation.
+- [API Reference](https://trigger.dev/docs/ai-chat/reference.md): Complete API reference for the AI Agents SDK — backend options, events, frontend transport, and hooks.
+- [Client Protocol](https://trigger.dev/docs/ai-chat/client-protocol.md): The wire protocol for building custom chat transports — how clients communicate with chat agents over Sessions and SSE.
+- [Testing](https://trigger.dev/docs/ai-chat/testing.md): Drive a chat.agent through real turns in unit tests — no network, no task runtime, no mocking the SDK.
+- [MCP Server](https://trigger.dev/docs/ai-chat/mcp.md): Chat with your agents from any AI coding tool using the Trigger.dev MCP server.
+- [Upgrade Guide: prerelease → Sessions-as-run-manager](https://trigger.dev/docs/ai-chat/upgrade-guide.md): Migrating chat.agent code from the prerelease API to the Sessions-as-run-manager release.
 - [Tasks: Overview](https://trigger.dev/docs/tasks/overview.md): Tasks are functions that can run for a long time and provide strong resilience to failure.
 - [schemaTask](https://trigger.dev/docs/tasks/schemaTask.md): Define tasks with a runtime payload schema and validate the payload before running the task.
 - [Scheduled tasks (cron)](https://trigger.dev/docs/tasks/scheduled.md): A task that is triggered on a recurring schedule using cron syntax.
@@ -56,57 +108,6 @@
 - [Priority](https://trigger.dev/docs/runs/priority.md): Specify a priority when triggering a run.
 - [Hidden tasks](https://trigger.dev/docs/hidden-tasks.md): Create tasks that are not exported from your trigger files but can still be executed.
 - [Bulk actions with the SDK](https://trigger.dev/docs/runs/bulk-actions.md): Cancel or replay many runs from the SDK using run IDs or SDK run-list filters.
-- [AI Agents](https://trigger.dev/docs/ai-chat/overview.md): Durable multi-turn AI chats — one Trigger.dev task per conversation, surviving refreshes, deploys, and crashes.
-- [Quick Start](https://trigger.dev/docs/ai-chat/quick-start.md): Define an agent, authorize chat sessions on your server, and stream responses into a React frontend.
-- [Migrate from an AI SDK route handler](https://trigger.dev/docs/ai-chat/migrating-from-a-route-handler.md): Move an existing useChat + streamText chat app to chat.agent — what stays identical, what you delete, and a prompt you can hand to a coding agent.
-- [Anatomy of an agent](https://trigger.dev/docs/ai-chat/anatomy.md): The three parts of a chat agent — the agent task that runs the turn loop, the durable session that carries messages, and the frontend transport — what each does and where it's documented.
-- [Backend](https://trigger.dev/docs/ai-chat/backend.md): Three approaches to building your chat backend — chat.agent(), session iterator, or raw task primitives.
-- [Lifecycle hooks](https://trigger.dev/docs/ai-chat/lifecycle-hooks.md): Hook into every stage of a chat agent's run: preload, turn start, turn complete, suspend, resume, and more.
-- [Tools](https://trigger.dev/docs/ai-chat/tools.md): Declare tools on chat.agent so toModelOutput survives across turns, get them back typed in run(), and type your messages from them.
-- [Frontend](https://trigger.dev/docs/ai-chat/frontend.md): Transport setup, session management, client data, and frontend patterns for AI Chat.
-- [Server-Side Chat](https://trigger.dev/docs/ai-chat/server-chat.md): Use AgentChat to interact with chat agents from server-side code — tasks, webhooks, scripts, or other agents.
-- [Sessions](https://trigger.dev/docs/ai-chat/sessions.md): A Session is a stateful execution of an agent, with two-way streaming and durable compute. A single Session can have multiple runs associated with it.
-- [Side channels](https://trigger.dev/docs/ai-chat/side-channels.md): Named, durable stream pairs on a Session, separate from the chat transcript. A side channel outlives a single run, is shared across runs, and its input does not wake a run.
-- [chat.local](https://trigger.dev/docs/ai-chat/chat-local.md): Typed, run-scoped data accessible from hooks, run(), tools, and subtasks. Survives across turns, auto-cleared between runs, auto-hydrated into subtasks.
-- [Types](https://trigger.dev/docs/ai-chat/types.md): TypeScript types for AI Agents, UI messages, and the frontend transport.
-- [Custom agents](https://trigger.dev/docs/ai-chat/custom-agents.md): Build chat agents without chat.agent()'s managed lifecycle: register with chat.customAgent(), then drive turns with the createSession iterator or a hand-rolled loop.
-- [How the AI Agents SDK works](https://trigger.dev/docs/ai-chat/how-it-works.md): End-to-end mechanics of a chat.agent turn: the two durable channels per session, the long-lived task that reads and writes them, and how a chat survives refreshes, deploys, and idle gaps.
-- [Prompts](https://trigger.dev/docs/ai/prompts.md): Define prompt templates as code, version them on deploy, and override from the dashboard without redeploying.
-- [LLM observability](https://trigger.dev/docs/ai/observability.md): Capture Vercel AI SDK calls in a task as spans in the run trace, with model, token usage, cost, and latency. Link calls to prompt versions and query usage across runs.
-- [Fast starts](https://trigger.dev/docs/ai-chat/fast-starts.md): Two ways to cut first-turn TTFC: Preload eagerly triggers the run before the first message; Head Start runs step 1 in your warm server while the agent boots in parallel.
-- [Compaction](https://trigger.dev/docs/ai-chat/compaction.md): Automatic context compaction to keep long conversations within token limits.
-- [Prompt caching](https://trigger.dev/docs/ai-chat/prompt-caching.md): Cache the stable prefix of your agent's prompt with Anthropic prompt caching to cut token cost and latency on every turn.
-- [Pending Messages](https://trigger.dev/docs/ai-chat/pending-messages.md): Inject user messages mid-execution to steer agents between tool-call steps.
-- [Background injection](https://trigger.dev/docs/ai-chat/background-injection.md): Inject context from background work into the agent's conversation: self-review, RAG augmentation, or any async analysis.
-- [Actions](https://trigger.dev/docs/ai-chat/actions.md): Custom commands sent from the frontend that mutate chat state without consuming a turn: undo, rollback, edit, regenerate.
-- [Transcript storage](https://trigger.dev/docs/ai-chat/transcript-storage.md): Where a chat.agent conversation is kept: the UIMessages the runtime saves, the platform default, reading history back, and bringing your own database through the TranscriptStorage adapter.
-- [Migrate from hydrateMessages to transcript storage](https://trigger.dev/docs/ai-chat/migrating-from-hydrate-messages.md): Move a chat.agent that persists its own history through hydrateMessages onto a TranscriptStorage: map your tables, implement load and save, decide whether you need loadContext, and delete the recovery and compaction code you no longer own.
-- [Error handling](https://trigger.dev/docs/ai-chat/error-handling.md): How errors flow through chat.agent — stream errors, hook errors, run failures — and how to recover.
-- [Channels (chat frontends)](https://trigger.dev/docs/webhooks/channels.md): Point Slack (or any chat surface) at an agent: messages become turns and replies post back.
-- [Slack agents](https://trigger.dev/docs/webhooks/slack.md): Turn a chat.agent into a Slack agent: users message it in Slack, it shows its status while it works, streams its reply with its tool calls as a plan, asks for approvals, and stops on Slack's stop button.
-- [Linear agents](https://trigger.dev/docs/webhooks/linear.md): Turn a chat.agent into a Linear agent: assign it an issue or @mention it, and it works the issue inside Linear's agent session UI.
-- [Human-in-the-loop over a channel](https://trigger.dev/docs/webhooks/human-in-the-loop.md): Pause an agent mid-turn to get a human decision from the channel (Slack approve/deny), then resume with the answer.
-- [Sub-Agents](https://trigger.dev/docs/ai-chat/patterns/sub-agents.md): Delegate work to durable sub-agents from a parent agent's tool calls, and stream each sub-agent's work to the frontend as it happens.
-- [Version upgrades](https://trigger.dev/docs/ai-chat/patterns/version-upgrades.md): Gracefully migrate chat agents to a new deployment using chat.requestUpgrade(), chat.endAndContinue(), and the continuation mechanism.
-- [Database persistence for chat](https://trigger.dev/docs/ai-chat/patterns/database-persistence.md): Split conversation state and live session metadata across hooks — preload, turn start, turn complete — without tying the pattern to a specific ORM or schema.
-- [Persistence and replay](https://trigger.dev/docs/ai-chat/patterns/persistence-and-replay.md): How chat.agent rebuilds conversation history at run boot — the transcript storage's persisted conversation plus session.out replay, and what changes when your app owns the model's context.
-- [Branching conversations](https://trigger.dev/docs/ai-chat/patterns/branching-conversations.md): Persist an active conversation branch and use transcript storage and actions to switch the agent's context.
-- [Code execution sandbox](https://trigger.dev/docs/ai-chat/patterns/code-sandbox.md): Warm an isolated sandbox on each chat turn, run an AI SDK executeCode tool, and tear down right before the run suspends — using chat.agent hooks and chat.local.
-- [Human-in-the-loop](https://trigger.dev/docs/ai-chat/patterns/human-in-the-loop.md): Ask users to choose an option or approve a tool call, then continue the agent with their response.
-- [Tool result auditing](https://trigger.dev/docs/ai-chat/patterns/tool-result-auditing.md): Find new tool results before they merge into chat history, and deduplicate audit writes with a durable idempotency key.
-- [Large payloads in chat.agent](https://trigger.dev/docs/ai-chat/patterns/large-payloads.md): Why a single chunk on the chat stream is capped at ~1 MiB, what error you'll see, and how to work around it with ID references.
-- [Agent Skills](https://trigger.dev/docs/ai-chat/patterns/skills.md): Ship reusable capabilities (folders with SKILL.md + scripts) that a chat agent discovers and invokes on demand.
-- [OOM resilience](https://trigger.dev/docs/ai-chat/patterns/oom-resilience.md): Recover from out-of-memory errors mid-turn by automatically retrying the failed turn on a larger machine — without losing the in-flight user message or re-processing completed turns.
-- [Recovery boot](https://trigger.dev/docs/ai-chat/patterns/recovery-boot.md): Recover from cancel-mid-stream, crashes, and OOM kills with full conversational context. The smart default Just Works; the onRecoveryBoot hook is the override path for advanced policies.
-- [Trusted edge signals](https://trigger.dev/docs/ai-chat/patterns/trusted-edge-signals.md): How to safely deliver server-trusted signals (bot scores, JA4, ASN, ReCAPTCHA verdicts) to a chat.agent run via an edge proxy.
-- [Redact chat content from traces](https://trigger.dev/docs/ai-chat/patterns/redacting-telemetry.md): Stop a chat agent recording user messages and clientData on its spans, turn off AI SDK prompt and response recording, or redact span content with a span processor before it leaves the worker.
-- [Native compaction & provider fallback](https://trigger.dev/docs/ai-chat/patterns/native-compaction.md): Persist provider-native compaction (Anthropic context editing, OpenAI stored responses) across chat.agent turns so history is never re-sent, and fall back between providers without losing the conversation.
-- [API Reference](https://trigger.dev/docs/ai-chat/reference.md): Complete API reference for the AI Agents SDK — backend options, events, frontend transport, and hooks.
-- [Client Protocol](https://trigger.dev/docs/ai-chat/client-protocol.md): The wire protocol for building custom chat transports — how clients communicate with chat agents over Sessions and SSE.
-- [Testing](https://trigger.dev/docs/ai-chat/testing.md): Drive a chat.agent through real turns in unit tests — no network, no task runtime, no mocking the SDK.
-- [MCP Server](https://trigger.dev/docs/ai-chat/mcp.md): Chat with your agents from any AI coding tool using the Trigger.dev MCP server.
-- [Upgrade Guide: prerelease → Sessions-as-run-manager](https://trigger.dev/docs/ai-chat/upgrade-guide.md): Migrating chat.agent code from the prerelease API to the Sessions-as-run-manager release.
-- [AI Agents SDK changelog](https://trigger.dev/docs/ai-chat/changelog.md): Changelog for the AI Agents SDK.
 - [Webhooks overview](https://trigger.dev/docs/webhooks/overview.md): Receive provider webhooks on hosted, verified endpoints and route each event to tasks, agents, and waiting runs.
 - [Webhooks quick start](https://trigger.dev/docs/webhooks/quick-start.md): Declare a hosted webhook endpoint, run it in dev, and see your first verified delivery start a task run in under 5 minutes.
 - [How webhooks work](https://trigger.dev/docs/webhooks/how-it-works.md): Trigger.dev verifies, deduplicates and stores every webhook before answering the provider, then routes it to tasks, waiting runs and agents.
@@ -181,6 +182,7 @@
 - [Custom build extensions](https://trigger.dev/docs/config/extensions/custom.md): Customize how your project is built and deployed to Trigger.dev with your own custom build extensions
 - [Deployment](https://trigger.dev/docs/deployment/overview.md): Learn how to deploy your tasks to Trigger.dev.
 - [Environment Variables](https://trigger.dev/docs/deploy-environment-variables.md): Any environment variables used in your tasks need to be added so the deployed code will run successfully.
+- [Agent Vault](https://trigger.dev/docs/vault.md): Authenticate outbound requests without exposing secrets to your builds or task code.
 - [CI / GitHub Actions](https://trigger.dev/docs/github-actions.md): Deploy your tasks from CI using trusted deploys or an environment API key.
 - [Trusted publishing](https://trigger.dev/docs/deployment/trusted-publishing.md): Deploy from GitHub Actions without storing a Trigger.dev API key.
 - [Preview branches](https://trigger.dev/docs/deployment/preview-branches.md): Create isolated environments for each branch of your code, allowing you to test changes before merging to production. You can create preview branches manually or automatically from your git branches.
@@ -191,14 +193,14 @@
 - [Private networking](https://trigger.dev/docs/private-networking/overview.md): Connect your tasks to private resources in your AWS account using AWS PrivateLink.
 - [Setting up PrivateLink in the AWS Console](https://trigger.dev/docs/private-networking/aws-console-setup.md): Step-by-step guide for exposing a resource from your AWS account to Trigger.dev via PrivateLink.
 - [Troubleshooting private networking](https://trigger.dev/docs/private-networking/troubleshooting.md): Common problems when setting up an AWS PrivateLink connection to Trigger.dev, and how to resolve them.
-- [Realtime overview](https://trigger.dev/docs/realtime/overview.md): Get live run updates and stream data from background tasks to your frontend or backend. No polling.
+- [Realtime overview](https://trigger.dev/docs/realtime/overview.md): Get live run updates and stream data from your tasks and agents to your frontend or backend. No polling.
 - [How Realtime works](https://trigger.dev/docs/realtime/how-it-works.md): Technical architecture behind Trigger.dev's real-time run updates, built on Electric SQL and PostgreSQL syncing.
 - [The run object](https://trigger.dev/docs/realtime/run-object.md): The run object schema for Realtime subscriptions
 - [Realtime authentication](https://trigger.dev/docs/realtime/auth.md): Authenticating real-time API requests with Public Access Tokens or Trigger Tokens
-- [React hooks for real-time task updates](https://trigger.dev/docs/realtime/react-hooks/overview.md): Subscribe to background task progress, stream AI responses, and trigger tasks from React components using @trigger.dev/react-hooks.
-- [Trigger tasks from React](https://trigger.dev/docs/realtime/react-hooks/triggering.md): Trigger background tasks from React components and optionally subscribe to their progress or stream their output.
-- [Run updates in React](https://trigger.dev/docs/realtime/react-hooks/subscribe.md): Build progress bars, status indicators, and live dashboards by subscribing to background task updates from React components.
-- [Stream data to React (AI, files, progress)](https://trigger.dev/docs/realtime/react-hooks/streams.md): Display AI/LLM output token by token, stream file chunks, or pipe any continuous data from a background task into your React components.
+- [React hooks for real-time task updates](https://trigger.dev/docs/realtime/react-hooks/overview.md): Subscribe to run progress, stream AI responses, and trigger tasks from React components using @trigger.dev/react-hooks.
+- [Trigger tasks from React](https://trigger.dev/docs/realtime/react-hooks/triggering.md): Trigger tasks from React components and optionally subscribe to their progress or stream their output.
+- [Run updates in React](https://trigger.dev/docs/realtime/react-hooks/subscribe.md): Build progress bars, status indicators, and live dashboards by subscribing to run updates from React components.
+- [Stream data to React (AI, files, progress)](https://trigger.dev/docs/realtime/react-hooks/streams.md): Display AI/LLM output token by token, stream file chunks, or pipe any continuous data from a task into your React components.
 - [Read a session channel in React](https://trigger.dev/docs/realtime/react-hooks/session-stream.md): Subscribe to a session's output or input channel from React with useSessionStream: accumulate records, resume from a cursor, and read only the latest.
 - [SWR hooks](https://trigger.dev/docs/realtime/react-hooks/swr.md): Fetch and cache data using SWR-based hooks
 - [useWaitToken](https://trigger.dev/docs/realtime/react-hooks/use-wait-token.md): Use the useWaitToken hook to complete a wait token from a React component
@@ -223,6 +225,7 @@
 - [CLI update command](https://trigger.dev/docs/cli-update-commands.md): Use these options when using the `update` CLI command.
 - [CLI webhooks commands](https://trigger.dev/docs/cli-webhooks-commands.md): Set or generate the signing secret of a hosted webhook endpoint from your terminal, without printing it.
 - [CLI whoami command](https://trigger.dev/docs/cli-whoami-commands.md): Use these options to display the current logged in user and project details.
+- [Logs page](https://trigger.dev/docs/observability/logs.md): What the dashboard Logs page shows, how search matches text, the filters and log levels, and the limits on a search.
 - [Query](https://trigger.dev/docs/observability/query.md): Query allows you to write custom queries against your data using TRQL (Trigger.dev Query Language), a SQL-style language based on ClickHouse SQL. You can query your data through the dashboard, SDK, or REST API.
 - [Dashboards](https://trigger.dev/docs/observability/dashboards.md): Create custom dashboards with real-time metrics powered by TRQL queries.
 - [Project health report](https://trigger.dev/docs/reports.md): Get a deterministic verdict on your project's health — split into Flow, Execution, and Liveness — from the CLI, an MCP tool or prompt, or the HTTP API.
@@ -348,13 +351,6 @@
 - [Update dashboard widget](https://trigger.dev/docs/management/query/update-dashboard-widget.md): Change a widget's title, query, display or position.
 - [Delete dashboard widget](https://trigger.dev/docs/management/query/delete-dashboard-widget.md): Remove a widget from a custom dashboard.
 - [Frameworks, guides and examples](https://trigger.dev/docs/guides/introduction.md): A growing list of guides and examples to get the most out of Trigger.dev.
-- [Bun guide](https://trigger.dev/docs/guides/frameworks/bun.md): This guide will show you how to setup Trigger.dev in your existing Bun project, test an example task, and view the run.
-- [Next.js setup guide](https://trigger.dev/docs/guides/frameworks/nextjs.md): This guide will show you how to setup Trigger.dev in your existing Next.js project, test an example task, and view the run.
-- [Node.js setup guide](https://trigger.dev/docs/guides/frameworks/nodejs.md): This guide will show you how to setup Trigger.dev in your existing Node.js project, test an example task, and view the run.
-- [Remix setup guide](https://trigger.dev/docs/guides/frameworks/remix.md): This guide will show you how to setup Trigger.dev in your existing Remix project, test an example task, and view the run.
-- [Custom webhook handler with Next.js](https://trigger.dev/docs/guides/frameworks/nextjs-webhooks.md): Handle a webhook in your own Next.js API route and trigger a task from it.
-- [Custom webhook handler with Remix](https://trigger.dev/docs/guides/frameworks/remix-webhooks.md): Handle a webhook in your own Remix action and trigger a task from it.
-- [SvelteKit setup guide](https://trigger.dev/docs/guides/community/sveltekit.md): A plugin for SvelteKit to integrate with Trigger.dev.
 - [AI agents overview](https://trigger.dev/docs/guides/ai-agents/overview.md): Real world AI agent example tasks using Trigger.dev
 - [Build a chat agent](https://trigger.dev/docs/guides/ai-agents/chat-agent.md): Create a durable, multi-turn chat agent with chat.agent(), then add tools to it like any AI SDK agent.
 - [Generate and translate copy](https://trigger.dev/docs/guides/ai-agents/generate-translate-copy.md): Create an AI agent workflow that generates and translates copy
@@ -363,6 +359,13 @@
 - [Translate text and refine it based on feedback](https://trigger.dev/docs/guides/ai-agents/translate-and-refine.md): This guide will show you how to create a task that translates text and refines it based on feedback.
 - [Verify a news article](https://trigger.dev/docs/guides/ai-agents/verify-news-article.md): Create an AI agent workflow that verifies the facts in a news article
 - [Claude Agent SDK setup guide](https://trigger.dev/docs/guides/ai-agents/claude-code-trigger.md): Build AI agents that can read files, run commands, and edit code using the Claude Agent SDK and Trigger.dev.
+- [Next.js setup guide](https://trigger.dev/docs/guides/frameworks/nextjs.md): This guide will show you how to setup Trigger.dev in your existing Next.js project, test an example task, and view the run.
+- [Node.js setup guide](https://trigger.dev/docs/guides/frameworks/nodejs.md): This guide will show you how to setup Trigger.dev in your existing Node.js project, test an example task, and view the run.
+- [Bun guide](https://trigger.dev/docs/guides/frameworks/bun.md): This guide will show you how to setup Trigger.dev in your existing Bun project, test an example task, and view the run.
+- [Custom webhook handler with Next.js](https://trigger.dev/docs/guides/frameworks/nextjs-webhooks.md): Handle a webhook in your own Next.js API route and trigger a task from it.
+- [SvelteKit setup guide](https://trigger.dev/docs/guides/community/sveltekit.md): A plugin for SvelteKit to integrate with Trigger.dev.
+- [Remix setup guide](https://trigger.dev/docs/guides/frameworks/remix.md): This guide will show you how to setup Trigger.dev in your existing Remix project, test an example task, and view the run.
+- [Custom webhook handler with Remix](https://trigger.dev/docs/guides/frameworks/remix-webhooks.md): Handle a webhook in your own Remix action and trigger a task from it.
 - [Drizzle setup guide](https://trigger.dev/docs/guides/frameworks/drizzle.md): This guide will show you how to set up Drizzle ORM with Trigger.dev
 - [Prisma setup guide](https://trigger.dev/docs/guides/frameworks/prisma.md): This guide will show you how to set up Prisma with Trigger.dev
 - [Nango OAuth with Trigger.dev](https://trigger.dev/docs/guides/frameworks/nango.md): Use Nango to authenticate API calls inside a Trigger.dev task, no token management required.
@@ -371,9 +374,6 @@
 - [Triggering tasks from Supabase edge functions](https://trigger.dev/docs/guides/frameworks/supabase-edge-functions-basic.md): This guide will show you how to trigger a task from a Supabase edge function, and then view the run in our dashboard.
 - [Triggering tasks from Supabase Database Webhooks](https://trigger.dev/docs/guides/frameworks/supabase-edge-functions-database-webhooks.md): This guide shows you how to trigger a transcribing task when a row is added to a table in a Supabase database, using a Database Webhook and Edge Function.
 - [Authenticating Supabase tasks: JWTs and service roles](https://trigger.dev/docs/guides/frameworks/supabase-authentication.md): Learn how to authenticate Supabase tasks using JWTs for Row Level Security (RLS) or service role keys for admin access.
-- [Migrating from v3](https://trigger.dev/docs/migrating-from-v3.md): What's new in v4, how to migrate, and breaking changes.
-- [Migrating from Mergent](https://trigger.dev/docs/migration-mergent.md): A guide for migrating from Mergent to Trigger.dev
-- [Migrating from n8n](https://trigger.dev/docs/migration-n8n.md): A practical guide for moving your n8n workflows to Trigger.dev
 - [Use cases](https://trigger.dev/docs/guides/use-cases/overview.md): Explore common use cases for Trigger.dev including data processing, media workflows, marketing automation, and AI generation
 - [Data processing & ETL workflows](https://trigger.dev/docs/guides/use-cases/data-processing-etl.md): Learn how to use Trigger.dev for data processing and ETL (Extract, Transform, Load), including web scraping, database synchronization, batch enrichment and more.
 - [AI media generation workflows](https://trigger.dev/docs/guides/use-cases/media-generation.md): Learn how to use Trigger.dev for AI media generation including image creation, video synthesis, audio generation, and multi-modal content workflows
@@ -384,7 +384,6 @@
 - [Next.js Batch LLM Evaluator](https://trigger.dev/docs/guides/example-projects/batch-llm-evaluator.md): This example Next.js project evaluates multiple LLM models using the Vercel AI SDK and streams updates to the frontend using Trigger.dev Realtime.
 - [Changelog generator using Claude Agent SDK](https://trigger.dev/docs/guides/example-projects/claude-changelog-generator.md): Automatically generate changelogs from your git commit history using the Claude Agent SDK and Trigger.dev.
 - [Claude GitHub wiki](https://trigger.dev/docs/guides/example-projects/claude-github-wiki.md): Ask questions about any public GitHub repository and get AI-powered analysis using the Claude Agent SDK and Trigger.dev.
-- [Claude 3.7 thinking chatbot](https://trigger.dev/docs/guides/example-projects/claude-thinking-chatbot.md): This example Next.js project uses Vercel's AI SDK and Anthropic's Claude 3.7 model to create a thinking chatbot.
 - [ClickHouse chat agent](https://trigger.dev/docs/guides/example-projects/clickhouse-chat-agent.md): Build a chat agent that answers questions about your ClickHouse data with charts, tables and maps instead of text, using chat.agent(), generative UI with json-render, and a Next.js frontend.
 - [Background Cursor agent using the Cursor CLI](https://trigger.dev/docs/guides/example-projects/cursor-background-agent.md): Run Cursor's headless CLI agent in a Trigger.dev task and stream the live output to the frontend using Trigger.dev Realtime Streams.
 - [ElevenLabs Voice agent](https://trigger.dev/docs/guides/example-projects/elevenlabs-voice-agent.md): Build a spoken-conversation voice assistant on a Trigger.dev chat agent, with streaming speech-to-text and text-to-speech from ElevenLabs, server-side voice activity detection, and Head Start for a fast first reply.
@@ -392,7 +391,6 @@
 - [Grok AI Teammates: chat agents with their own cloud computer](https://trigger.dev/docs/guides/example-projects/grok-ai-teammates.md): An open-source Grok Bot alternative by Code With Antonio. Each AI teammate gets its own Linux sandbox and desktop, runs durable chat turns on Trigger.dev chat.agent(), hands off work in group chats, and meters usage with a scheduled task.
 - [Human-in-the-loop workflow with ReactFlow and Trigger.dev waitpoint tokens](https://trigger.dev/docs/guides/example-projects/human-in-the-loop-workflow.md): This example project creates audio summaries of newspaper articles using a human-in-the-loop workflow built with ReactFlow and Trigger.dev waitpoint tokens.
 - [Mastra agents with memory sharing + Trigger.dev task orchestration](https://trigger.dev/docs/guides/example-projects/mastra-agents-with-memory.md): Multi-agent workflow with persistent memory sharing using Mastra and Trigger.dev for clothing recommendations based on weather data.
-- [Meme generator with human-in-the-loop approval](https://trigger.dev/docs/guides/example-projects/meme-generator-human-in-the-loop.md): This example project creates memes using OpenAI's DALL-E 3 with a human-in-the-loop approval workflow built using Trigger.dev waitpoint tokens.
 - [OpenAI Agents SDK for Typescript + Trigger.dev playground](https://trigger.dev/docs/guides/example-projects/openai-agents-sdk-typescript-playground.md): Build production-ready AI agents with OpenAI Agents SDK for Typescript and Trigger.dev. Explore 7 examples covering streaming, multi-agent systems, and tool integration.
 - [Product image generator using Replicate and Trigger.dev](https://trigger.dev/docs/guides/example-projects/product-image-generator.md): AI-powered product image generator that transforms basic product photos into professional marketing shots using Replicate's image generation models
 - [Next.js Realtime CSV Importer](https://trigger.dev/docs/guides/example-projects/realtime-csv-importer.md): This example Next.js project demonstrates how to use Trigger.dev Realtime to build a CSV Uploader with progress updates streamed to the frontend.
@@ -402,13 +400,11 @@
 - [Smart Spreadsheet](https://trigger.dev/docs/guides/example-projects/smart-spreadsheet.md): An AI-powered company enrichment tool that uses Exa search and Claude to extract verified company data with source attribution.
 - [Turborepo monorepo with Prisma](https://trigger.dev/docs/guides/example-projects/turborepo-monorepo-prisma.md): Two example projects demonstrating how to use Prisma and Trigger.dev in a Turborepo monorepo setup.
 - [Deep research agent using Vercel's AI SDK](https://trigger.dev/docs/guides/example-projects/vercel-ai-sdk-deep-research.md): Deep research agent which generates comprehensive PDF reports using Vercel's AI SDK.
-- [Vercel AI SDK image generator](https://trigger.dev/docs/guides/example-projects/vercel-ai-sdk-image-generator.md): This example Next.js project uses the Vercel AI SDK to generate images from a prompt.
 - [OpenAI Agents SDK for Python guardrails](https://trigger.dev/docs/guides/example-projects/openai-agent-sdk-guardrails.md): This example project demonstrates how to implement different types of guardrails using the OpenAI Agent SDK for Python with Trigger.dev.
 - [Python image processing example](https://trigger.dev/docs/guides/python/python-image-processing.md): Learn how to use Trigger.dev with Python to process images from URLs and upload them to S3.
 - [Convert documents to markdown using Python and MarkItDown](https://trigger.dev/docs/guides/python/python-doc-to-markdown.md): Learn how to use Trigger.dev with Python to convert documents to markdown using MarkItDown.
 - [Python headless browser web crawler example](https://trigger.dev/docs/guides/python/python-crawl4ai.md): Learn how to use Python, Crawl4AI and Playwright to create a headless browser web crawler with Trigger.dev.
 - [Python PDF form extractor example](https://trigger.dev/docs/guides/python/python-pdf-form-extractor.md): Learn how to use Trigger.dev with Python to extract form data from PDF files.
-- [Generate an image using DALL·E 3](https://trigger.dev/docs/guides/examples/dall-e3-generate-image.md): This example will show you how to generate an image using DALL·E 3 and text using GPT-4o with Trigger.dev.
 - [Transcribe audio using Deepgram](https://trigger.dev/docs/guides/examples/deepgram-transcribe-audio.md): This example will show you how to transcribe audio using Deepgram's speech recognition API with Trigger.dev.
 - [Convert an image to a cartoon using Fal.ai](https://trigger.dev/docs/guides/examples/fal-ai-image-to-cartoon.md): This example task generates an image from a URL using Fal.ai and uploads it to Cloudflare R2.
 - [Generate an image from a prompt using Fal.ai and Trigger.dev Realtime](https://trigger.dev/docs/guides/examples/fal-ai-realtime.md): This example task generates an image from a prompt using Fal.ai and shows the progress of the task on the frontend using Trigger.dev Realtime.
@@ -425,7 +421,7 @@
 - [Image-to-image generation using Replicate and nano-banana](https://trigger.dev/docs/guides/examples/replicate-image-generation.md): Learn how to generate images from source image URLs using Replicate and Trigger.dev.
 - [Send a sequence of emails using Resend](https://trigger.dev/docs/guides/examples/resend-email-sequence.md): This example will show you how to send a sequence of emails over several days using Resend with Trigger.dev.
 - [Generate OG Images using Satori](https://trigger.dev/docs/guides/examples/satori.md): Learn how to generate dynamic Open Graph images using Satori and Trigger.dev.
-- [Scrape the top 3 articles from Hacker News and email yourself a summary every weekday](https://trigger.dev/docs/guides/examples/scrape-hacker-news.md): This example demonstrates how to scrape the top 3 articles from Hacker News using BrowserBase and Puppeteer, summarize them with ChatGPT and send a nicely formatted email summary to yourself every weekday using Resend.
+- [Scrape the top 3 articles from Hacker News and email yourself a summary every weekday](https://trigger.dev/docs/guides/examples/scrape-hacker-news.md): This example demonstrates how to scrape the top 3 articles from Hacker News using BrowserBase and Puppeteer, summarize them with OpenAI and send a nicely formatted email summary to yourself every weekday using Resend.
 - [Track errors with Sentry](https://trigger.dev/docs/guides/examples/sentry-error-tracking.md): This example demonstrates how to track errors with Sentry using Trigger.dev.
 - [Process images using Sharp](https://trigger.dev/docs/guides/examples/sharp-image-processing.md): This example demonstrates how to process images using the Sharp library with Trigger.dev.
 - [Supabase database operations using Trigger.dev](https://trigger.dev/docs/guides/examples/supabase-database-operations.md): These examples demonstrate how to run basic CRUD operations on a table in a Supabase database using Trigger.dev.
@@ -435,6 +431,8 @@
 - [dotenvx](https://trigger.dev/docs/guides/community/dotenvx.md): A dotenvx package for Trigger.dev.
 - [Fatima](https://trigger.dev/docs/guides/community/fatima.md): A Fatima package for Trigger.dev.
 - [Rate limiter](https://trigger.dev/docs/guides/community/rate-limiter.md): A rate limiter for Trigger.dev.
+- [Migrating from n8n](https://trigger.dev/docs/migration-n8n.md): A practical guide for moving your n8n workflows to Trigger.dev
+- [Migrating from v3](https://trigger.dev/docs/migrating-from-v3.md): What's new in v4, how to migrate, and breaking changes.
 
 ## OpenAPI Specs
 

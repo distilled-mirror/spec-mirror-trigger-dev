@@ -16,7 +16,7 @@
 
 > [card] [AI coding assistants](https://trigger.dev/docs/building-with-ai.md)
 >
-> Let Claude Code, Cursor and Windsurf write correct Trigger.dev code with the MCP server, Skills and rules.
+> Let Claude Code, Codex, Cursor and other coding agents write correct Trigger.dev code with the MCP server, Skills and rules.
 
 > [card] [Guides & examples](https://trigger.dev/docs/guides/introduction.md)
 >
