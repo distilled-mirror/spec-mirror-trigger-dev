@@ -1,6 +1,27 @@
-> ## Documentation Index
-> Fetch the complete documentation index at: https://trigger.dev/docs/llms.txt
-> Use this file to discover all available pages before exploring further.
+---
+title: "Errors and retries"
+description: "Handling errors and retries with the Trigger.dev management API"
+url: "https://trigger.dev/docs/management/errors-and-retries"
+last_updated: 2026-10-08
+section: "API reference"
+group: "API reference"
+related:
+  - title: "Multiple SDK clients"
+    url: "https://trigger.dev/docs/management/multiple-clients"
+    rel: previous
+  - title: "Auto-pagination"
+    url: "https://trigger.dev/docs/management/auto-pagination"
+    rel: next
+  - title: "Management API overview"
+    url: "https://trigger.dev/docs/management/overview"
+    rel: sibling
+  - title: "Authentication"
+    url: "https://trigger.dev/docs/management/authentication"
+    rel: sibling
+  - title: "Advanced usage"
+    url: "https://trigger.dev/docs/management/advanced-usage"
+    rel: sibling
+---
 
 # Errors and retries
 
@@ -10,7 +31,7 @@
 
 When the SDK method is unable to connect to the API server, or the API server returns a non-successful response, the SDK will throw an `ApiError` that you can catch and handle:
 
-```ts theme={"theme":"css-variables"}
+```ts
 import { runs, ApiError } from "@trigger.dev/sdk";
 
 async function main() {
@@ -32,7 +53,7 @@ The SDK will automatically retry requests that fail due to network errors, `5xx`
 
 You can customize the retry behavior by passing a `requestOptions` option to the `configure` function:
 
-```ts theme={"theme":"css-variables"}
+```ts
 import { configure } from "@trigger.dev/sdk";
 
 configure({
@@ -50,7 +71,7 @@ configure({
 
 All SDK functions also take a `requestOptions` parameter as the last argument, which can be used to customize the request options. You can use this to disable retries for a specific request:
 
-```ts theme={"theme":"css-variables"}
+```ts
 import { runs } from "@trigger.dev/sdk";
 
 async function main() {
@@ -61,6 +82,3 @@ async function main() {
   });
 }
 ```
-
-
-This documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform.

@@ -1,6 +1,27 @@
-> ## Documentation Index
-> Fetch the complete documentation index at: https://trigger.dev/docs/llms.txt
-> Use this file to discover all available pages before exploring further.
+---
+title: "Auto-pagination"
+description: "Using auto-pagination with the Trigger.dev management API"
+url: "https://trigger.dev/docs/management/auto-pagination"
+last_updated: 2026-10-08
+section: "API reference"
+group: "API reference"
+related:
+  - title: "Errors and retries"
+    url: "https://trigger.dev/docs/management/errors-and-retries"
+    rel: previous
+  - title: "Advanced usage"
+    url: "https://trigger.dev/docs/management/advanced-usage"
+    rel: next
+  - title: "Management API overview"
+    url: "https://trigger.dev/docs/management/overview"
+    rel: sibling
+  - title: "Authentication"
+    url: "https://trigger.dev/docs/management/authentication"
+    rel: sibling
+  - title: "Multiple SDK clients"
+    url: "https://trigger.dev/docs/management/multiple-clients"
+    rel: sibling
+---
 
 # Auto-pagination
 
@@ -9,7 +30,7 @@
 Paginated list methods in the management API (`runs`, `schedules`, `queues`, `deployments`, and others) support auto-pagination.
 You can use `for await … of` syntax to iterate through items across all pages:
 
-```ts theme={"theme":"css-variables"}
+```ts
 import { runs } from "@trigger.dev/sdk";
 
 async function fetchAllRuns() {
@@ -25,7 +46,7 @@ async function fetchAllRuns() {
 
 You can also use helpers on the return value from any `list` method to get the next/previous page of results:
 
-```ts theme={"theme":"css-variables"}
+```ts
 import { runs } from "@trigger.dev/sdk";
 
 async function main() {
@@ -41,6 +62,3 @@ async function main() {
   }
 }
 ```
-
-
-This documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform.

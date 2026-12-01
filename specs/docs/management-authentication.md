@@ -1,6 +1,27 @@
-> ## Documentation Index
-> Fetch the complete documentation index at: https://trigger.dev/docs/llms.txt
-> Use this file to discover all available pages before exploring further.
+---
+title: "Authentication"
+description: "Authenticating with the Trigger.dev management API"
+url: "https://trigger.dev/docs/management/authentication"
+last_updated: 2026-11-12
+section: "API reference"
+group: "API reference"
+related:
+  - title: "Management API overview"
+    url: "https://trigger.dev/docs/management/overview"
+    rel: previous
+  - title: "Multiple SDK clients"
+    url: "https://trigger.dev/docs/management/multiple-clients"
+    rel: next
+  - title: "Errors and retries"
+    url: "https://trigger.dev/docs/management/errors-and-retries"
+    rel: sibling
+  - title: "Auto-pagination"
+    url: "https://trigger.dev/docs/management/auto-pagination"
+    rel: sibling
+  - title: "Advanced usage"
+    url: "https://trigger.dev/docs/management/advanced-usage"
+    rel: sibling
+---
 
 # Authentication
 
@@ -9,14 +30,13 @@
 There are two methods of authenticating with the management API: using a named API key associated with a specific environment in a project, or using a personal access token (PAT). Pass either one as the `accessToken` option (`secretKey` is a deprecated alias). Use both methods only on a backend server. An environment API key's access is limited by the preset and task restrictions selected when you create it.
 
 > [!NOTE]
->
 > There is a separate authentication strategy when making requests from your frontend application.
 > See the [Realtime guide](https://trigger.dev/docs/realtime/overview.md) for more information. This guide is for backend usage
 > only.
 
 Certain API functions work with both authentication methods, but require different arguments depending on the method used. For example, the `runs.list` function can be called using either an environment API key or a personal access token, but the `projectRef` argument is required when using a personal access token:
 
-```ts theme={"theme":"css-variables"}
+```ts
 import { configure, runs } from "@trigger.dev/sdk";
 
 // Using accessToken authentication
@@ -46,31 +66,31 @@ function personalAccessTokenExample() {
 }
 ```
 
-> [accordion] View endpoint support
->
-> Consult the following table to see which endpoints support each authentication method.
->
-> | Endpoint | Secret key | Personal Access Token |
-> | - | - | - |
-> | `task.trigger` | ✅ | |
-> | `task.batchTrigger` | ✅ | |
-> | `runs.list` | ✅ | ✅ |
-> | `runs.retrieve` | ✅ | |
-> | `runs.cancel` | ✅ | |
-> | `runs.replay` | ✅ | |
-> | `envvars.list` | ✅ | ✅ |
-> | `envvars.retrieve` | ✅ | ✅ |
-> | `envvars.upload` | ✅ | ✅ |
-> | `envvars.create` | ✅ | ✅ |
-> | `envvars.update` | ✅ | ✅ |
-> | `envvars.del` | ✅ | ✅ |
-> | `schedules.list` | ✅ | |
-> | `schedules.create` | ✅ | |
-> | `schedules.retrieve` | ✅ | |
-> | `schedules.update` | ✅ | |
-> | `schedules.activate` | ✅ | |
-> | `schedules.deactivate` | ✅ | |
-> | `schedules.del` | ✅ | |
+**View endpoint support**
+
+Consult the following table to see which endpoints support each authentication method.
+
+| Endpoint               | Secret key | Personal Access Token |
+| ---------------------- | ---------- | --------------------- |
+| `task.trigger`         | ✅          |                       |
+| `task.batchTrigger`    | ✅          |                       |
+| `runs.list`            | ✅          | ✅                     |
+| `runs.retrieve`        | ✅          |                       |
+| `runs.cancel`          | ✅          |                       |
+| `runs.replay`          | ✅          |                       |
+| `envvars.list`         | ✅          | ✅                     |
+| `envvars.retrieve`     | ✅          | ✅                     |
+| `envvars.upload`       | ✅          | ✅                     |
+| `envvars.create`       | ✅          | ✅                     |
+| `envvars.update`       | ✅          | ✅                     |
+| `envvars.del`          | ✅          | ✅                     |
+| `schedules.list`       | ✅          |                       |
+| `schedules.create`     | ✅          |                       |
+| `schedules.retrieve`   | ✅          |                       |
+| `schedules.update`     | ✅          |                       |
+| `schedules.activate`   | ✅          |                       |
+| `schedules.deactivate` | ✅          |                       |
+| `schedules.del`        | ✅          |                       |
 
 ### Environment API key
 
@@ -82,7 +102,7 @@ A PAT is a token associated with a specific user, and gives access to all the or
 
 For example, when uploading environment variables using a PAT, you must provide the `projectRef` and `environment` arguments:
 
-```ts theme={"theme":"css-variables"}
+```ts
 import { configure, envvars } from "@trigger.dev/sdk";
 
 configure({
@@ -107,7 +127,7 @@ The tokens the CLI and the MCP server create when you log in work differently: t
 
 A request made with an expired PAT gets a `401` response whose `code` says why, and whose `error` says what to do:
 
-```json theme={"theme":"css-variables"}
+```json
 {
   "error": "This personal access token expired on 2026-12-01 (UTC). Create a new one at https://cloud.trigger.dev/account/tokens.",
   "code": "personal_access_token_expired"
@@ -124,42 +144,41 @@ If you self-host, you can change the offered PAT lifetimes, the longest of which
 
 When working with preview branches, you may need to target a specific branch when making API calls. This is particularly useful for managing environment variables or other resources that are scoped to individual preview branches.
 
-> [tab] SDK
->
-> To target a specific preview branch, include the `previewBranch` option in your SDK configuration:
->
-> ```ts theme={"theme":"css-variables"}
-> import { configure, envvars } from "@trigger.dev/sdk";
->
-> configure({
->   accessToken: process.env["TRIGGER_ACCESS_TOKEN"], // starts with tr_pat_
->   previewBranch: "feature-xyz",
-> });
->
-> await envvars.update("proj_1234", "preview", "DATABASE_URL", {
->   value: "your_preview_database_url",
-> });
-> ```
+**SDK**
 
-> [tab] cURL
->
-> To target a specific preview or development branch, include the `x-trigger-branch` header in your API requests with the branch name as the value:
->
-> ```bash theme={"theme":"css-variables"}
-> curl --request PUT \
->   --url https://api.trigger.dev/api/v1/projects/{projectRef}/envvars/preview/DATABASE_URL \
->   --header 'Authorization: Bearer <token>' \
->   --header 'x-trigger-branch: feature-xyz' \
->   --header 'Content-Type: application/json' \
->   --data '{
->     "value": "your_preview_database_url"
->   }'
-> ```
+To target a specific preview branch, include the `previewBranch` option in your SDK configuration:
+
+```ts
+import { configure, envvars } from "@trigger.dev/sdk";
+
+configure({
+  accessToken: process.env["TRIGGER_ACCESS_TOKEN"], // starts with tr_pat_
+  previewBranch: "feature-xyz",
+});
+
+await envvars.update("proj_1234", "preview", "DATABASE_URL", {
+  value: "your_preview_database_url",
+});
+```
+
+**cURL**
+
+To target a specific preview or development branch, include the `x-trigger-branch` header in your API requests with the branch name as the value:
+
+```bash
+curl --request PUT \
+  --url https://api.trigger.dev/api/v1/projects/{projectRef}/envvars/preview/DATABASE_URL \
+  --header 'Authorization: Bearer <token>' \
+  --header 'x-trigger-branch: feature-xyz' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "value": "your_preview_database_url"
+  }'
+```
 
 This will set the `DATABASE_URL` environment variable specifically for the `feature-xyz` preview branch.
 
 > [!NOTE]
->
 > The `x-trigger-branch` header is only relevant when working with the `preview` or `dev` environments (`{env}` parameter set to `preview` or `dev`). It has no effect when working with `staging`, or `prod`
 > environments.
 
@@ -167,7 +186,7 @@ This will set the `DATABASE_URL` environment variable specifically for the `feat
 
 When using the SDK to manage preview branch environment variables, the branch targeting is handled automatically when you're running in a preview environment with the `TRIGGER_PREVIEW_BRANCH` environment variable set. However, you can also specify the branch explicitly:
 
-```ts theme={"theme":"css-variables"}
+```ts
 import { configure, envvars } from "@trigger.dev/sdk";
 
 configure({
@@ -184,10 +203,10 @@ await envvars.update("proj_1234", "preview", "DATABASE_URL", {
 
 A long-running process often needs to talk to more than one Trigger.dev target. There are two patterns:
 
-* **`new TriggerClient({...})`** — an explicit instance that owns its own auth, baseURL, and preview branch. Use this when the targets are long-lived (a dashboard that watches prod + preview, a worker that triggers across multiple projects, etc.). Each instance is fully isolated and concurrent calls don't interfere. See [Multiple SDK clients](https://trigger.dev/docs/management/multiple-clients.md) for details.
-* **`auth.withAuth(config, fn)`** — runs a single callback under a temporary config override, then restores. Use this for short, sequential overrides (e.g. one batch under a different token) where keeping a dedicated client around is overkill.
+- **`new TriggerClient({...})`** — an explicit instance that owns its own auth, baseURL, and preview branch. Use this when the targets are long-lived (a dashboard that watches prod + preview, a worker that triggers across multiple projects, etc.). Each instance is fully isolated and concurrent calls don't interfere. See [Multiple SDK clients](https://trigger.dev/docs/management/multiple-clients.md) for details.
+- **`auth.withAuth(config, fn)`** — runs a single callback under a temporary config override, then restores. Use this for short, sequential overrides (e.g. one batch under a different token) where keeping a dedicated client around is overkill.
 
-```ts theme={"theme":"css-variables"}
+```ts
 import { auth, runs } from "@trigger.dev/sdk";
 
 const projectBRuns = await auth.withAuth(
@@ -205,31 +224,30 @@ The override is scoped via [AsyncLocalStorage](https://nodejs.org/api/async_cont
 Unlike `TriggerClient` instances (which stay isolated unless you opt in), `auth.withAuth` keeps the surrounding task context: a call made inside a task still inherits `parentRunId`, version locking, and the test flag, the same as a direct SDK call. See the [isolation contract](https://trigger.dev/docs/management/multiple-clients.md#isolation-contract).
 
 > [!NOTE]
->
 > On runtimes without AsyncLocalStorage (browsers and some edge runtimes), the SDK falls back to
 > swapping the global config in place for the duration of the callback, which is not safe under
 > concurrency. If you need concurrent multi-target calls there, use
-> [`new TriggerClient({...})`](https://trigger.dev/docs/management/multiple-clients) instances instead.
+> [`new TriggerClient({...})`](https://trigger.dev/docs/management/multiple-clients.md) instances instead.
 
 ## Session scopes
 
 [Sessions](https://trigger.dev/docs/ai-chat/sessions.md) are addressed by a session-scoped public access token — a short-lived JWT you mint in your backend and pass to frontend or server-side clients. The token carries one or both of two scopes, each pinned to a session by its friendly ID (`session_…`) or your `externalId`:
 
-| Scope | Grants |
-| - | - |
-| `read:sessions:{id}` | Retrieve the session, list its runs, and subscribe to and drain its `.out` [channel](https://trigger.dev/docs/management/sessions/channels.md) (and every named channel). |
-| `read:sessions:{id}:out` | Subscribe to and drain the session's `.out` channel only. The bearer cannot retrieve the session row or read named channels. |
-| `write:sessions:{id}` | Append to the session's `.in` channel, and create runs on the session (including the create call itself). |
+| Scope                    | Grants                                                                                                                                                                    |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `read:sessions:{id}`     | Retrieve the session, list its runs, and subscribe to and drain its `.out` [channel](https://trigger.dev/docs/management/sessions/channels.md) (and every named channel). |
+| `read:sessions:{id}:out` | Subscribe to and drain the session's `.out` channel only. The bearer cannot retrieve the session row or read named channels.                                              |
+| `write:sessions:{id}`    | Append to the session's `.in` channel, and create runs on the session (including the create call itself).                                                                 |
 
 Three boundaries follow from the table, and all are enforced server-side:
 
-* **`write:sessions` does not grant `.out` append.** The `.out` channel is the task's to write. Appending to `.out` requires a **secret key**; a public token gets `403`.
-* **No public token grants `.in` read.** The `.in` channel is the task's to read. Subscribing to or draining `.in` requires a **secret key**; a public token gets `403`, whichever session scopes it carries.
-* **Updating or closing a session requires a secret key.** A session public token cannot call `PATCH /api/v1/sessions/{session}` or `POST /api/v1/sessions/{session}/close` — those are admin operations.
+- **`write:sessions` does not grant `.out` append.** The `.out` channel is the task's to write. Appending to `.out` requires a **secret key**; a public token gets `403`.
+- **No public token grants `.in` read.** The `.in` channel is the task's to read. Subscribing to or draining `.in` requires a **secret key**; a public token gets `403`, whichever session scopes it carries.
+- **Updating or closing a session requires a secret key.** A session public token cannot call `PATCH /api/v1/sessions/{session}` or `POST /api/v1/sessions/{session}/close` — those are admin operations.
 
 Mint a token with `auth.createPublicToken` in your backend:
 
-```ts Your backend theme={"theme":"css-variables"}
+```ts Your backend
 import { auth } from "@trigger.dev/sdk";
 
 const publicToken = await auth.createPublicToken({
@@ -242,9 +260,6 @@ const publicToken = await auth.createPublicToken({
 
 `sessions` accepts a single ID or an array. When you mint the token with `auth.createPublicToken()`, the default TTL is 15 minutes (pass `expirationTime` to change it). Tokens returned by `sessions.start()` default to 1 hour. One token authorizes **both** URL forms — pass either your `externalId` or the `session_…` ID in the path.
 
-The `publicAccessToken` returned by [`sessions.start()`](https://trigger.dev/docs/management/sessions/create) already carries both scopes for the session it created, so you usually don't mint one by hand for the create flow.
+The `publicAccessToken` returned by [`sessions.start()`](https://trigger.dev/docs/management/sessions/create.md) already carries both scopes for the session it created, so you usually don't mint one by hand for the create flow.
 
 For the full channel HTTP surface these scopes authorize, see [Session channels](https://trigger.dev/docs/management/sessions/channels.md). For the SDK side, see [Sessions](https://trigger.dev/docs/ai-chat/sessions.md). For general public-token usage (expiration formats, trigger tokens, scoping to runs and tasks), see [Realtime authentication](https://trigger.dev/docs/realtime/auth.md).
-
-
-This documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform.

@@ -1,12 +1,27 @@
 # Trigger.dev
 
-> Build and run durable AI agents and workflows in TypeScript. Long-running tasks with retries, queues, webhooks, observability, and elastic scaling. Open source and self-hostable.
+> Trigger.dev is an open source background jobs framework that lets you write reliable workflows in plain async code. Run long-running AI tasks, handle complex background jobs, and build AI agents with built-in queuing, automatic retries, and real-time monitoring. No timeouts, elastic scaling, and zero infrastructure management required.
+
+## For agents
+
+- [Full docs as one file](https://trigger.dev/docs/llms-full.txt), or one section at a time: [Documentation](https://trigger.dev/docs/llms-full/documentation.txt), [API reference](https://trigger.dev/docs/llms-full/api-reference.txt), [Guides & examples](https://trigger.dev/docs/llms-full/guides-examples.txt)
+- Any page as markdown: add `.md` to its URL, or send `Accept: text/markdown`
+- MCP server (search and read the docs): https://trigger.dev/docs/mcp
+- Agent skill: https://trigger.dev/docs/skill.md
+- REST API OpenAPI spec: https://trigger.dev/docs/v3-openapi.yaml
+
+## Docs
+
+### Documentation: Getting started
 
 - [Trigger.dev docs](https://trigger.dev/docs/introduction.md): Build and run durable AI agents and workflows in TypeScript. Long-running tasks with retries, queues, webhooks, observability, and elastic scaling. Open source and self-hostable.
 - [Quick start: add Trigger.dev to your project](https://trigger.dev/docs/quick-start.md): Set up Trigger.dev in your existing project in under 3 minutes. Install the SDK, create your first task, and trigger it from your code.
 - [Manual setup](https://trigger.dev/docs/manual-setup.md): How to manually setup Trigger.dev in your project.
 - [How Trigger.dev works](https://trigger.dev/docs/how-it-works.md): Understand how Trigger.dev runs durable AI agents and workflows.
 - [Limits](https://trigger.dev/docs/limits.md): There are some hard and soft limits that you might hit.
+
+### Documentation: Agents
+
 - [AI Agents](https://trigger.dev/docs/ai-chat/overview.md): Durable multi-turn AI chats — one Trigger.dev task per conversation, surviving refreshes, deploys, and crashes.
 - [Quick Start](https://trigger.dev/docs/ai-chat/quick-start.md): Define an agent, authorize chat sessions on your server, and stream responses into a React frontend.
 - [Migrate from an AI SDK route handler](https://trigger.dev/docs/ai-chat/migrating-from-a-route-handler.md): Move an existing useChat + streamText chat app to chat.agent — what stays identical, what you delete, and a prompt you can hand to a coding agent.
@@ -38,7 +53,8 @@
 - [Linear agents](https://trigger.dev/docs/webhooks/linear.md): Turn a chat.agent into a Linear agent: assign it an issue or @mention it, and it works the issue inside Linear's agent session UI.
 - [Human-in-the-loop over a channel](https://trigger.dev/docs/webhooks/human-in-the-loop.md): Pause an agent mid-turn to get a human decision from the channel (Slack approve/deny), then resume with the answer.
 - [Sub-Agents](https://trigger.dev/docs/ai-chat/patterns/sub-agents.md): Delegate work to durable sub-agents from a parent agent's tool calls, and stream each sub-agent's work to the frontend as it happens.
-- [Version upgrades](https://trigger.dev/docs/ai-chat/patterns/version-upgrades.md): Gracefully migrate chat agents to a new deployment using chat.requestUpgrade(), chat.endAndContinue(), and the continuation mechanism.
+- [Version upgrades](https://trigger.dev/docs/ai-chat/patterns/version-upgrades.md): Move chat agent sessions to a new deployment: follow the pin with versionSkew (follow, follow-mid-turn, hold), upgrade on your own rule with chat.requestUpgrade(), or hand over with chat.endAndContinue().
+- [Moving a running turn](https://trigger.dev/docs/ai-chat/patterns/mid-turn-handover.md): Move a chat agent turn that is still running onto the current deployment at its next step, with versionSkew: "follow-mid-turn", so a fix reaches a long reply without waiting for it to end.
 - [Database persistence for chat](https://trigger.dev/docs/ai-chat/patterns/database-persistence.md): Split conversation state and live session metadata across hooks — preload, turn start, turn complete — without tying the pattern to a specific ORM or schema.
 - [Persistence and replay](https://trigger.dev/docs/ai-chat/patterns/persistence-and-replay.md): How chat.agent rebuilds conversation history at run boot — the transcript storage's persisted conversation plus session.out replay, and what changes when your app owns the model's context.
 - [Branching conversations](https://trigger.dev/docs/ai-chat/patterns/branching-conversations.md): Persist an active conversation branch and use transcript storage and actions to switch the agent's context.
@@ -60,6 +76,9 @@
 - [Testing](https://trigger.dev/docs/ai-chat/testing.md): Drive a chat.agent through real turns in unit tests — no network, no task runtime, no mocking the SDK.
 - [MCP Server](https://trigger.dev/docs/ai-chat/mcp.md): Chat with your agents from any AI coding tool using the Trigger.dev MCP server.
 - [Upgrade Guide: prerelease → Sessions-as-run-manager](https://trigger.dev/docs/ai-chat/upgrade-guide.md): Migrating chat.agent code from the prerelease API to the Sessions-as-run-manager release.
+
+### Documentation: Fundamentals
+
 - [Tasks: Overview](https://trigger.dev/docs/tasks/overview.md): Tasks are functions that can run for a long time and provide strong resilience to failure.
 - [schemaTask](https://trigger.dev/docs/tasks/schemaTask.md): Define tasks with a runtime payload schema and validate the payload before running the task.
 - [Scheduled tasks (cron)](https://trigger.dev/docs/tasks/scheduled.md): A task that is triggered on a recurring schedule using cron syntax.
@@ -81,11 +100,17 @@
 - [Connect to Hugging Face](https://trigger.dev/docs/oidc/hugging-face.md): Exchange a Trigger.dev OIDC token for a short-lived Hugging Face token to run inference, download gated models or read one repo, without storing an HF_TOKEN.
 - [Connect to OpenRouter](https://trigger.dev/docs/oidc/openrouter.md): Exchange a Trigger.dev OIDC token for a short-lived OpenRouter access token, so your tasks call models without an OPENROUTER_API_KEY.
 - [Custom OIDC integrations](https://trigger.dev/docs/oidc/custom.md): Connect tasks to services without an official Trigger.dev OIDC integration.
+
+### Documentation: Building with AI
+
 - [Building with AI: overview](https://trigger.dev/docs/building-with-ai.md): Tools and resources for building Trigger.dev projects with AI coding assistants.
 - [MCP Introduction](https://trigger.dev/docs/mcp-introduction.md): Learn how to install and configure the Trigger.dev MCP Server
 - [MCP Tools](https://trigger.dev/docs/mcp-tools.md): Learn about how to use the tools available in the Trigger.dev MCP Server
 - [Skills](https://trigger.dev/docs/skills.md): Install Trigger.dev agent skills to teach any AI coding assistant how to write tasks, realtime frontends, and chat.agent AI agents.
 - [Agent rules](https://trigger.dev/docs/mcp-agent-rules.md): Trigger.dev agent rules are now agent skills, installed with the trigger.dev CLI.
+
+### Documentation: Writing tasks
+
 - [Writing tasks: Overview](https://trigger.dev/docs/writing-tasks-introduction.md): Tasks are the core of Trigger.dev. They are long-running processes that are triggered by events.
 - [Logging, tracing & metrics](https://trigger.dev/docs/logging.md): How to use the built-in logging, tracing, and metrics system.
 - [Errors & Retrying](https://trigger.dev/docs/errors-retrying.md): How to deal with errors and write reliable tasks.
@@ -103,11 +128,15 @@
 - [Tags](https://trigger.dev/docs/tags.md): Tags allow you to easily filter runs in the dashboard and when using the SDK.
 - [Run metadata](https://trigger.dev/docs/runs/metadata.md): Attach structured data to a run and update it as the task progresses. Use metadata for progress tracking, user context, intermediate results, and more.
 - [Streaming data from tasks](https://trigger.dev/docs/tasks/streams.md): Pipe continuous data from your Trigger.dev tasks to frontend or backend clients in real time. Stream AI completions, file chunks, progress updates, and more.
+- [Signals](https://trigger.dev/docs/tasks/signals.md): Send a small message to every executing run in an environment that listens for it. Use signals to tell running work that a config value, a feature switch or a deployed version changed.
 - [Usage](https://trigger.dev/docs/run-usage.md): Get compute duration and cost from inside a run, or for a specific block of code.
 - [Context](https://trigger.dev/docs/context.md): Get the context of a task run.
 - [Priority](https://trigger.dev/docs/runs/priority.md): Specify a priority when triggering a run.
 - [Hidden tasks](https://trigger.dev/docs/hidden-tasks.md): Create tasks that are not exported from your trigger files but can still be executed.
 - [Bulk actions with the SDK](https://trigger.dev/docs/runs/bulk-actions.md): Cancel or replay many runs from the SDK using run IDs or SDK run-list filters.
+
+### Documentation: Webhooks
+
 - [Webhooks overview](https://trigger.dev/docs/webhooks/overview.md): Receive provider webhooks on hosted, verified endpoints and route each event to tasks, agents, and waiting runs.
 - [Webhooks quick start](https://trigger.dev/docs/webhooks/quick-start.md): Declare a hosted webhook endpoint, run it in dev, and see your first verified delivery start a task run in under 5 minutes.
 - [How webhooks work](https://trigger.dev/docs/webhooks/how-it-works.md): Trigger.dev verifies, deduplicates and stores every webhook before answering the provider, then routes it to tasks, waiting runs and agents.
@@ -164,6 +193,9 @@
 - [Routing to a session](https://trigger.dev/docs/webhooks/session-routing.md): Route verified webhook deliveries to a durable per-key session instead of a fresh run.
 - [Deliveries and endpoints](https://trigger.dev/docs/webhooks/deliveries.md): Inspect webhook payloads, where each delivery went, and the runs it started or resumed.
 - [Webhooks pricing and limits](https://trigger.dev/docs/webhooks/pricing-and-limits.md): What webhooks cost on Trigger.dev Cloud, which plan limits apply, and how to run them self-hosted.
+
+### Documentation: Configuration
+
 - [The trigger.config.ts file](https://trigger.dev/docs/config/config-file.md): This file is used to configure your project and how it's built.
 - [Build extensions](https://trigger.dev/docs/config/extensions/overview.md): Customize how your project is built and deployed to Trigger.dev with build extensions
 - [Prisma](https://trigger.dev/docs/config/extensions/prismaExtension.md): Use the prismaExtension build extension to use Prisma with Trigger.dev
@@ -180,6 +212,9 @@
 - [Emit Decorator Metadata](https://trigger.dev/docs/config/extensions/emitDecoratorMetadata.md): Use the emitDecoratorMetadata build extension to enable support for the emitDecoratorMetadata TypeScript compiler option
 - [Audio Waveform](https://trigger.dev/docs/config/extensions/audioWaveform.md): Use the audioWaveform build extension to add support for Audio Waveform in your project
 - [Custom build extensions](https://trigger.dev/docs/config/extensions/custom.md): Customize how your project is built and deployed to Trigger.dev with your own custom build extensions
+
+### Documentation: Deployment
+
 - [Deployment](https://trigger.dev/docs/deployment/overview.md): Learn how to deploy your tasks to Trigger.dev.
 - [Environment Variables](https://trigger.dev/docs/deploy-environment-variables.md): Any environment variables used in your tasks need to be added so the deployed code will run successfully.
 - [Agent Vault](https://trigger.dev/docs/vault.md): Authenticate outbound requests without exposing secrets to your builds or task code.
@@ -188,11 +223,18 @@
 - [Preview branches](https://trigger.dev/docs/deployment/preview-branches.md): Create isolated environments for each branch of your code, allowing you to test changes before merging to production. You can create preview branches manually or automatically from your git branches.
 - [Development branches](https://trigger.dev/docs/deployment/dev-branches.md): Run multiple local dev sessions in isolation by giving each one its own development branch. Use branches to keep parallel work (in separate worktrees, directories, or agents) from clashing.
 - [Atomic deployments](https://trigger.dev/docs/deployment/atomic-deployment.md): Keep your app and your tasks in sync with version skew protection: pin every run to the deployment built for the release of your app that triggered it.
+- [Skew protection threshold](https://trigger.dev/docs/deployment/skew-protection-threshold.md): Move sessions that run on an older deployment to the current one, for a whole environment or for one task, from the dashboard or the API.
 - [GitHub integration](https://trigger.dev/docs/github-integration.md): Automatically deploy your tasks on every push to your GitHub repository.
 - [Vercel integration](https://trigger.dev/docs/vercel-integration.md): Automatically deploy your tasks whenever you deploy to Vercel.
+
+### Documentation: Private networking
+
 - [Private networking](https://trigger.dev/docs/private-networking/overview.md): Connect your tasks to private resources in your AWS account using AWS PrivateLink.
 - [Setting up PrivateLink in the AWS Console](https://trigger.dev/docs/private-networking/aws-console-setup.md): Step-by-step guide for exposing a resource from your AWS account to Trigger.dev via PrivateLink.
 - [Troubleshooting private networking](https://trigger.dev/docs/private-networking/troubleshooting.md): Common problems when setting up an AWS PrivateLink connection to Trigger.dev, and how to resolve them.
+
+### Documentation: Realtime
+
 - [Realtime overview](https://trigger.dev/docs/realtime/overview.md): Get live run updates and stream data from your tasks and agents to your frontend or backend. No polling.
 - [How Realtime works](https://trigger.dev/docs/realtime/how-it-works.md): Technical architecture behind Trigger.dev's real-time run updates, built on Electric SQL and PostgreSQL syncing.
 - [The run object](https://trigger.dev/docs/realtime/run-object.md): The run object schema for Realtime subscriptions
@@ -208,6 +250,9 @@
 - [Run updates (backend)](https://trigger.dev/docs/realtime/backend/subscribe.md): Subscribe to run status changes, metadata updates, and tag changes from your backend code using async iterators.
 - [Stream data to your backend (AI, files)](https://trigger.dev/docs/realtime/backend/streams.md): Read AI/LLM output, file chunks, and other streaming data from your Trigger.dev tasks in backend code.
 - [Input Streams](https://trigger.dev/docs/realtime/backend/input-streams.md): Send data into running tasks from your backend code
+
+### Documentation: CLI
+
 - [Introduction](https://trigger.dev/docs/cli-introduction.md): The Trigger.dev CLI has a number of options and commands to help you develop locally, self host, and deploy your tasks.
 - [CLI deploy command](https://trigger.dev/docs/cli-deploy-commands.md): Use the deploy command to deploy your tasks to Trigger.dev.
 - [CLI dev command](https://trigger.dev/docs/cli-dev-commands.md): The `trigger.dev dev` command is used to run your tasks locally.
@@ -225,15 +270,24 @@
 - [CLI update command](https://trigger.dev/docs/cli-update-commands.md): Use these options when using the `update` CLI command.
 - [CLI webhooks commands](https://trigger.dev/docs/cli-webhooks-commands.md): Set or generate the signing secret of a hosted webhook endpoint from your terminal, without printing it.
 - [CLI whoami command](https://trigger.dev/docs/cli-whoami-commands.md): Use these options to display the current logged in user and project details.
+
+### Documentation: Observability
+
 - [Logs page](https://trigger.dev/docs/observability/logs.md): What the dashboard Logs page shows, how search matches text, the filters and log levels, and the limits on a search.
 - [Query](https://trigger.dev/docs/observability/query.md): Query allows you to write custom queries against your data using TRQL (Trigger.dev Query Language), a SQL-style language based on ClickHouse SQL. You can query your data through the dashboard, SDK, or REST API.
 - [Dashboards](https://trigger.dev/docs/observability/dashboards.md): Create custom dashboards with real-time metrics powered by TRQL queries.
 - [Project health report](https://trigger.dev/docs/reports.md): Get a deterministic verdict on your project's health — split into Flow, Execution, and Liveness — from the CLI, an MCP tool or prompt, or the HTTP API.
+
+### Documentation: Using the Dashboard
+
 - [Run tests](https://trigger.dev/docs/run-tests.md): You can use the dashboard to run a test of your tasks.
 - [Alerts](https://trigger.dev/docs/troubleshooting-alerts.md): Get alerted when runs or deployments fail, or when deployments succeed.
 - [Billing limits and alerts](https://trigger.dev/docs/billing-limits.md): Set a monthly compute spend cap for your organization and get email alerts before you reach it.
-- [Replaying](https://trigger.dev/docs/replaying.md): A replay is a copy of a run with the same payload but against the latest version in that environment. This is useful if something went wrong and you want to try again with the latest version of your code.
+- [Replaying](https://trigger.dev/docs/replaying.md): A replay is a copy of a run with the same payload that runs on the current version of the environment. This is useful if something went wrong and you want to try again with your current code.
 - [Bulk actions in the dashboard](https://trigger.dev/docs/bulk-actions.md): Replay or cancel multiple runs from the dashboard using filters or selected run IDs.
+
+### Documentation: Troubleshooting
+
 - [Common problems](https://trigger.dev/docs/troubleshooting.md): Some common problems you might experience and their solutions
 - [Database connections](https://trigger.dev/docs/database-connections.md): Connect a database to your tasks: where to create the client, how to size the pool for your provider's connection limit, and how to release connections so you don't run out.
 - [How to reduce your spend](https://trigger.dev/docs/how-to-reduce-your-spend.md): Tips and best practices to reduce your costs on Trigger.dev
@@ -241,35 +295,49 @@
 - [How to upgrade the Trigger.dev packages](https://trigger.dev/docs/upgrading-packages.md): When we release fixes and new features we recommend you upgrade your Trigger.dev packages.
 - [Zod](https://trigger.dev/docs/troubleshooting-zod.md): Resolve Zod typechecking, test, and deployment errors when upgrading to Trigger.dev v4.6.
 - [Uptime Status](https://trigger.dev/docs/troubleshooting-uptime-status.md): Subscribe to email notifications for Trigger.dev platform incidents and status updates.
-- [GitHub Issues](https://trigger.dev/docs/troubleshooting-github-issues.md)
-- [Request a feature](https://trigger.dev/docs/request-feature.md)
+
+### Documentation: Self-hosting
+
 - [Self-hosting overview](https://trigger.dev/docs/self-hosting/overview.md): You can self-host Trigger.dev on your own infrastructure.
 - [Docker compose](https://trigger.dev/docs/self-hosting/docker.md): You can self-host Trigger.dev on your own infrastructure using Docker.
 - [Kubernetes](https://trigger.dev/docs/self-hosting/kubernetes.md): Deploy Trigger.dev to Kubernetes with our official Helm chart - one command for evaluation, external datastores for production.
 - [Security & vulnerability reporting](https://trigger.dev/docs/self-hosting/security.md): How to report security issues in Trigger.dev, our response targets, and how self-hosters receive security notices.
 - [Webapp](https://trigger.dev/docs/self-hosting/env/webapp.md): Environment variables for the webapp container.
 - [Supervisor](https://trigger.dev/docs/self-hosting/env/supervisor.md): Environment variables for the supervisor container.
+
+### Documentation: Open source
+
 - [Contributing](https://trigger.dev/docs/open-source-contributing.md): You can contribute to Trigger.dev in many ways.
-- [GitHub repo](https://trigger.dev/docs/github-repo.md)
-- [Changelog](https://trigger.dev/docs/changelog.md)
-- [Roadmap](https://trigger.dev/docs/roadmap.md)
-- [Discord Community](https://trigger.dev/docs/community.md)
+
+### Documentation: Help
+
 - [Slack support](https://trigger.dev/docs/help-slack.md): Trigger.dev Pro plan customers can request a private Slack Connect channel for support.
-- [Email us](https://trigger.dev/docs/help-email.md)
+
+### API reference: API reference
+
 - [Management API overview](https://trigger.dev/docs/management/overview.md): Using the Trigger.dev management API
 - [Authentication](https://trigger.dev/docs/management/authentication.md): Authenticating with the Trigger.dev management API
 - [Multiple SDK clients](https://trigger.dev/docs/management/multiple-clients.md): Use TriggerClient to talk to multiple Trigger.dev projects, environments, or preview branches from a single process.
 - [Errors and retries](https://trigger.dev/docs/management/errors-and-retries.md): Handling errors and retries with the Trigger.dev management API
 - [Auto-pagination](https://trigger.dev/docs/management/auto-pagination.md): Using auto-pagination with the Trigger.dev management API
 - [Advanced usage](https://trigger.dev/docs/management/advanced-usage.md): Advanced usage of the Trigger.dev management API
+
+### API reference: Tasks API
+
 - [Trigger](https://trigger.dev/docs/management/tasks/trigger.md): Trigger a task by its identifier.
 - [Batch trigger](https://trigger.dev/docs/management/tasks/batch-trigger.md): Batch trigger tasks with up to 1,000 payloads with SDK 4.3.1+ (500 in prior versions).
 - [Trigger task batch](https://trigger.dev/docs/management/tasks/trigger-batch.md): Batch trigger a specific task with up to 1,000 payloads. All items in the batch run the same task.
+
+### API reference: Batches API
+
 - [Create batch](https://trigger.dev/docs/management/batches/create.md): Phase 1 of 2-phase batch API. Creates a batch record and optionally blocks the parent run for batchTriggerAndWait. After creating a batch, stream items via POST /api/v3/batches/{batchId}/items.
 - [Retrieve a batch](https://trigger.dev/docs/management/batches/retrieve.md): Retrieve a batch by its ID, including its status and the IDs of all runs in the batch.
 - [Retrieve batch results](https://trigger.dev/docs/management/batches/retrieve-results.md): Returns the execution results of all completed runs in a batch. Only finished runs (successful or failed) are included in the items array — runs that are still executing are omitted. Returns 404 if the batch doesn't exist.
 - [Stream batch items](https://trigger.dev/docs/management/batches/stream-items.md): Phase 2 of 2-phase batch API. Accepts an NDJSON stream of batch items and enqueues them. Each line in the body should be a valid BatchItemNDJSON object. The stream is processed with backpressure - items are enqueued as they arrive. The batch is sealed when the stream completes successfully.
-- [List runs](https://trigger.dev/docs/management/runs/list.md): List runs in a specific environment. You can filter the runs by status, created at, task identifier, version, and more. Without a `filter[createdAt]` value, only runs created in the last 7 days are returned. This endpoint is for browsing, reporting, and bulk operations, not for coordinating runs, so…
+
+### API reference: Runs API
+
+- [List runs](https://trigger.dev/docs/management/runs/list.md): List runs in a specific environment. You can filter the runs by status, created at, task identifier, version, and more. Without a `filter[createdAt]` value, only runs created in the last 7 days are returned. This endpoint is for browsing, reporting, and bulk operations, not for coordinating runs, so don't call it before every trigger or poll it in a loop. See [runs.list() best practices](https://trigger.dev/docs/runs/list-best-practices.md).
 - [Retrieve run](https://trigger.dev/docs/management/runs/retrieve.md): Retrieve information about a run, including its status, payload, output, and attempts. If you authenticate with a Public API key, we will omit the payload and output fields for security reasons.
 - [Replay run](https://trigger.dev/docs/management/runs/replay.md): Creates a new run with the same payload and options as the original run, in the same environment. Send a body to override the payload, metadata, or trigger options for the new run. The body is optional; an empty body replays the run unchanged.
 - [Cancel run](https://trigger.dev/docs/management/runs/cancel.md): Cancels an in-progress run. If the run is already completed, this will have no effect.
@@ -277,39 +345,60 @@
 - [Update metadata](https://trigger.dev/docs/management/runs/update-metadata.md): Update the metadata of a run.
 - [Add tags to a run](https://trigger.dev/docs/management/runs/add-tags.md): Adds one or more tags to a run. Runs can have a maximum of 10 tags. Duplicate tags are ignored.
 - [Retrieve run events](https://trigger.dev/docs/management/runs/retrieve-events.md): Returns all OTel span events for a run. Useful for debugging and observability.
-- [Retrieve run trace](https://trigger.dev/docs/management/runs/retrieve-trace.md): Returns the OTel trace subtree for the requested run — the run's span as `rootSpan`, its ancestor chain, and its descendant spans. For child or nested runs in a large trace, this is scoped to that run rather than the trace-wide root. Pass `page[size]` or `page[after]` to page the trace as flat spans…
+- [Retrieve run trace](https://trigger.dev/docs/management/runs/retrieve-trace.md): Returns the OTel trace subtree for the requested run — the run's span as `rootSpan`, its ancestor chain, and its descendant spans. For child or nested runs in a large trace, this is scoped to that run rather than the trace-wide root. Pass `page[size]` or `page[after]` to page the trace as flat spans instead; paging works for runs at the root of their trace.
 - [Retrieve run result](https://trigger.dev/docs/management/runs/retrieve-result.md): Returns the execution result of a completed run. Returns 404 if the run doesn't exist or hasn't finished yet.
+
+### API reference: Bulk actions API
+
 - [Create bulk action](https://trigger.dev/docs/management/bulk-actions/create.md): Create an asynchronous bulk action to cancel or replay runs selected by run IDs or filters.
 - [List bulk actions](https://trigger.dev/docs/management/bulk-actions/list.md): List bulk actions in the current environment. Bulk actions are returned newest first and can be paginated with cursor pagination.
 - [Retrieve bulk action](https://trigger.dev/docs/management/bulk-actions/retrieve.md): Retrieve the status and aggregate processing counts for a bulk action.
 - [Abort bulk action](https://trigger.dev/docs/management/bulk-actions/abort.md): Abort a pending bulk action so it stops processing additional runs. Runs already processed by the action are not undone.
+
+### API reference: Alerts API
+
 - [Create an alert](https://trigger.dev/docs/management/alerts/create.md): Create a monitoring alert for a project, including Limits alerts.
+
+### API reference: Errors API
+
 - [List errors](https://trigger.dev/docs/management/errors/list.md): List error groups in a specific environment. Runs that fail are grouped by a fingerprint derived from the error type, message, and stack trace. Filter by task identifier, version, status, search text, and time range.
 - [Retrieve an error](https://trigger.dev/docs/management/errors/retrieve.md): Retrieve detailed information about a single error group, including its lifecycle state and the worker versions it has affected.
 - [Resolve an error](https://trigger.dev/docs/management/errors/resolve.md): Mark an error group as resolved. Optionally record the worker version that resolved it. Send a JSON body (use `{}` when you have no fields to set).
 - [Ignore an error](https://trigger.dev/docs/management/errors/ignore.md): Mark an error group as ignored. Provide a `duration` to ignore it for a fixed window, and/or thresholds that re-surface the error when exceeded. Send a JSON body (use `{}` to ignore indefinitely).
 - [Unresolve an error](https://trigger.dev/docs/management/errors/unresolve.md): Move a resolved or ignored error group back to unresolved.
+
+### API reference: Webhooks API
+
 - [List webhook endpoints](https://trigger.dev/docs/management/webhooks/list-endpoints.md): List the hosted webhook endpoints in the environment, ordered by declared id. Each endpoint includes its webhook URL and whether its signing secret is set. The secret itself is never returned.
 - [Retrieve a webhook endpoint](https://trigger.dev/docs/management/webhooks/retrieve-endpoint.md): Retrieve one webhook endpoint with its subscribers, the filter each one applies, and its setup prompt: instructions for registering the endpoint and its signing secret with the provider.
 - [Enable a webhook endpoint](https://trigger.dev/docs/management/webhooks/enable-endpoint.md): Resume a disabled endpoint so its URL accepts deliveries again. Returns the updated endpoint.
 - [Disable a webhook endpoint](https://trigger.dev/docs/management/webhooks/disable-endpoint.md): Pause an endpoint. Its status becomes `inactive` and its URL responds with `404` until you enable it, so providers see failed deliveries and retry on their own schedule. Returns the updated endpoint.
-- [Generate a webhook signing secret](https://trigger.dev/docs/management/webhooks/generate-secret.md): Generate a new signing secret for the endpoint, store it, and return it once. Use this for providers where you choose the secret, such as GitHub. It replaces the existing secret. Pass `previousSecretTtlSeconds` to keep accepting the old secret while you update the provider; without it, deliveries si…
-- [Set a webhook signing secret](https://trigger.dev/docs/management/webhooks/set-secret.md): Store the signing secret or public key the provider issued for this endpoint, such as the `whsec_` secret Stripe returns when you create a webhook endpoint. It replaces the existing secret. Pass `previousSecretTtlSeconds` to keep accepting the old secret for a while, for example while the provider r…
+- [Generate a webhook signing secret](https://trigger.dev/docs/management/webhooks/generate-secret.md): Generate a new signing secret for the endpoint, store it, and return it once. Use this for providers where you choose the secret, such as GitHub. It replaces the existing secret. Pass `previousSecretTtlSeconds` to keep accepting the old secret while you update the provider; without it, deliveries signed with the old secret fail verification straight away. Endpoints whose source verifies with a public key refuse this; set the provider's key with the set secret endpoint instead.
+- [Set a webhook signing secret](https://trigger.dev/docs/management/webhooks/set-secret.md): Store the signing secret or public key the provider issued for this endpoint, such as the `whsec_` secret Stripe returns when you create a webhook endpoint. It replaces the existing secret. Pass `previousSecretTtlSeconds` to keep accepting the old secret for a while, for example while the provider rolls its secret.
 - [List webhook deliveries](https://trigger.dev/docs/management/webhooks/list-deliveries.md): List the verified events providers sent to the environment's endpoints, newest first. Filter by endpoint, status and time range, and page with `page[after]` and `page[before]`.
 - [Retrieve a webhook delivery](https://trigger.dev/docs/management/webhooks/retrieve-delivery.md): Retrieve one delivery: its status and error, the event body and headers it carried, and a `targets` entry per subscriber with the run or session it started or why its filter skipped the event. When the delivery resumed waiting runs, one more entry summarizes them.
-- [Replay a webhook delivery](https://trigger.dev/docs/management/webhooks/replay-delivery.md): Route a delivery's stored event again as a new delivery. Without `targetId` every current subscriber is checked against its filter again. With `targetId` the event goes to that one subscriber, even if its filter skipped it. A replay never resumes waiting runs. Replays start real runs, so the key nee…
-- [Create a webhook waiter](https://trigger.dev/docs/management/webhooks/create-waiter.md): Create a waiter on an endpoint. A waiter is a waitpoint that completes when a matching delivery arrives on the endpoint, so a run waiting on its id resumes with the verified event. It only matches deliveries that arrive after it was created. Omit `match` to get a waiter with its own `url`, for provi…
+- [Replay a webhook delivery](https://trigger.dev/docs/management/webhooks/replay-delivery.md): Route a delivery's stored event again as a new delivery. Without `targetId` every current subscriber is checked against its filter again. With `targetId` the event goes to that one subscriber, even if its filter skipped it. A replay never resumes waiting runs. Replays start real runs, so the key needs permission to trigger every task the replay runs, and to write sessions if it reaches an agent's subscriber.
+- [Create a webhook waiter](https://trigger.dev/docs/management/webhooks/create-waiter.md): Create a waiter on an endpoint. A waiter is a waitpoint that completes when a matching delivery arrives on the endpoint, so a run waiting on its id resumes with the verified event. It only matches deliveries that arrive after it was created. Omit `match` to get a waiter with its own `url`, for providers that take a webhook URL per request.
 - [Cancel a webhook waiter](https://trigger.dev/docs/management/webhooks/cancel-waiter.md): Cancel a waiter. It stops matching deliveries, frees its slot toward the endpoint's limit, and fails the run's wait. If a delivery already claimed the waiter, the cancel is too late: the response has `cancelled: false` with `reason: "too_late"`, and the run resumes with that delivery's event.
+
+### API reference: Queues API
+
 - [List Queues](https://trigger.dev/docs/management/queues/list.md): List all queues in your environment with pagination support.
 - [Retrieve Queue](https://trigger.dev/docs/management/queues/retrieve.md): Get a queue by its ID, or by type and name.
 - [Pause or Resume Queue](https://trigger.dev/docs/management/queues/pause.md): Pause a queue to prevent new runs from starting, or resume a paused queue. Runs that are currently executing will continue to completion.
 - [Override Concurrency Limit](https://trigger.dev/docs/management/queues/concurrency-override.md): Override the concurrency limit of a queue. This is useful for temporarily scaling up or down based on demand.
 - [Reset Concurrency Limit](https://trigger.dev/docs/management/queues/concurrency-reset.md): Reset the concurrency limit of a queue back to its base value defined in code.
+
+### API reference: Concurrency limits API
+
 - [List Concurrency Limits](https://trigger.dev/docs/management/concurrency-limits/list.md): List the environment's declared concurrency limits (anonymous inline limits appear under their derived `task/<task-id>` names), with each limit's bounds and its live running and queued counts. Results are ordered by the underlying row name, so named limits sort before `task/`-derived inline limits.
 - [Retrieve Concurrency Limit](https://trigger.dev/docs/management/concurrency-limits/retrieve.md): Retrieve a concurrency limit by name, with its bounds and live running and queued counts. With the concurrencyKey query parameter, retrieve the limit's view for that one key instead (its per-key bound, any per-key override and when it expires, and the runs executing for the key).
 - [Pause or Resume Concurrency Limit](https://trigger.dev/docs/management/concurrency-limits/pause.md): Pause a concurrency limit to prevent runs holding it from starting, or resume a paused limit. Runs that are currently executing will continue to completion, and the limit's configured bounds are kept.
 - [Override Concurrency Limit](https://trigger.dev/docs/management/concurrency-limits/override.md): Override a concurrency limit's bounds. Only the given fields change; the declared values are kept and restored by reset. To stop runs holding a limit, prefer the pause endpoint (it keeps the configured bounds); overriding `total` to `0` also blocks every run holding the limit.
 - [Reset Concurrency Limit](https://trigger.dev/docs/management/concurrency-limits/reset.md): Reset a concurrency limit back to the values declared in your code, clearing any override. With a concurrencyKey in the body, clear that key's per-key override instead and leave the limit itself alone.
+
+### API reference: Schedules API
+
 - [List Schedules](https://trigger.dev/docs/management/schedules/list.md): List all schedules. You can also paginate the results.
 - [Create Schedule](https://trigger.dev/docs/management/schedules/create.md): Create a new `IMPERATIVE` schedule based on the specified options.
 - [Retrieve Schedule](https://trigger.dev/docs/management/schedules/retrieve.md): Get a schedule by its ID.
@@ -318,27 +407,45 @@
 - [Deactivate Schedule](https://trigger.dev/docs/management/schedules/deactivate.md): Deactivate a schedule by its ID. This will only work on `IMPERATIVE` schedules that were created in the dashboard or using the imperative SDK functions like `schedules.create()`.
 - [Activate Schedule](https://trigger.dev/docs/management/schedules/activate.md): Activate a schedule by its ID. This will only work on `IMPERATIVE` schedules that were created in the dashboard or using the imperative SDK functions like `schedules.create()`.
 - [Get timezones](https://trigger.dev/docs/management/schedules/timezones.md): Get all supported timezones that schedule tasks support.
+
+### API reference: Env Vars API
+
 - [List Env Vars](https://trigger.dev/docs/management/envvars/list.md): List all environment variables for a specific project and environment.
 - [Import Env Vars](https://trigger.dev/docs/management/envvars/import.md): Upload mulitple environment variables for a specific project and environment.
 - [Create Env Var](https://trigger.dev/docs/management/envvars/create.md): Create a new environment variable for a specific project and environment.
 - [Retrieve Env Var](https://trigger.dev/docs/management/envvars/retrieve.md): Retrieve a specific environment variable for a specific project and environment.
 - [Update Env Var](https://trigger.dev/docs/management/envvars/update.md): Update a specific environment variable for a specific project and environment.
 - [Delete Env Var](https://trigger.dev/docs/management/envvars/delete.md): Delete a specific environment variable for a specific project and environment.
+
+### API reference: Deployments API
+
 - [List deployments](https://trigger.dev/docs/management/deployments/list.md): List all deployments for the authenticated environment, ordered by most recent first.
 - [Get deployment](https://trigger.dev/docs/management/deployments/retrieve.md): Retrieve information about a specific deployment by its ID.
 - [Get latest deployment](https://trigger.dev/docs/management/deployments/get-latest.md): Retrieve information about the latest unmanaged deployment for the authenticated project.
 - [Promote deployment](https://trigger.dev/docs/management/deployments/promote.md): Promote a previously deployed version to be the current version for the environment. This makes the specified version active for new task runs.
+- [Get skew protection threshold](https://trigger.dev/docs/management/deployments/get-skew-protection-threshold.md): Get the environment's skew protection threshold, each task's own threshold, and the current deployment version.
+- [Set skew protection threshold](https://trigger.dev/docs/management/deployments/set-skew-protection-threshold.md): Set or move the environment's skew protection threshold, or with `task` the threshold of that one task. Sessions on versions before it move to the current deployment the next time they're used. The version must be deployed in this environment and at or below the current deployment. Setting the version that is already the threshold changes nothing. Use a secret key from a deployed environment, such as staging or production. Development environments return 400.
+- [Clear skew protection threshold](https://trigger.dev/docs/management/deployments/clear-skew-protection-threshold.md): Clear the environment's skew protection threshold, or with `task` the threshold of that one task. Sessions already moved stay on their new runs; the others keep their versions and stored pins. Clearing a threshold that isn't set changes nothing. Use a secret key from a deployed environment, such as staging or production. Development environments return 400.
+
+### API reference: Waitpoints API
+
 - [Create a waitpoint token](https://trigger.dev/docs/management/waitpoints/create.md): Creates a new waitpoint token that can be used to pause a run until an external event completes it. The token includes a `url` which can be called via HTTP POST to complete the waitpoint. Use the token ID with `wait.forToken()` inside a task to pause execution until the token is completed.
 - [List waitpoint tokens](https://trigger.dev/docs/management/waitpoints/list.md): Returns a paginated list of waitpoint tokens for the current environment. Results are ordered by creation date, newest first. Use cursor-based pagination with `page[after]` and `page[before]` to navigate pages.
 - [Retrieve a waitpoint token](https://trigger.dev/docs/management/waitpoints/retrieve.md): Retrieves a waitpoint token by its ID, including its current status and output if it has been completed.
-- [Complete a waitpoint token](https://trigger.dev/docs/management/waitpoints/complete.md): Completes a waitpoint token, unblocking any run that is waiting for it via `wait.forToken()`. An optional `data` payload can be passed and will be returned to the waiting run. If the token is already completed, this is a no-op and returns `success: true`.
-- [Complete a waitpoint token via HTTP callback](https://trigger.dev/docs/management/waitpoints/complete-callback.md): Completes a waitpoint token using the pre-signed callback URL returned in the `url` field when the token was created. No API key is required — the `callbackHash` in the URL acts as the authentication token.
-- [Create session](https://trigger.dev/docs/management/sessions/create.md): Create a Session and trigger its first run in one atomic call. A Session is the durable identity for a bi-directional stream of records (the `.in` and `.out` channels) that survives across the runs processing it.
-- [List sessions](https://trigger.dev/docs/management/sessions/list.md): List sessions in the current environment, newest first. Filter by type, tags, task identifier, external id, status, and creation window. Use cursor-based pagination with `page[after]` and `page[before]` to navigate pages.
+- [Complete a waitpoint token](https://trigger.dev/docs/management/waitpoints/complete.md): Completes a waitpoint token, unblocking any run that is waiting for it via `wait.forToken()`. An optional `data` payload can be passed and will be returned to the waiting run. If the token is already completed, this is a no-op and returns `success: true`. This endpoint accepts both secret API keys and short-lived JWTs (public access tokens), making it safe to call from frontend clients.
+- [Complete a waitpoint token via HTTP callback](https://trigger.dev/docs/management/waitpoints/complete-callback.md): Completes a waitpoint token using the pre-signed callback URL returned in the `url` field when the token was created. No API key is required — the `callbackHash` in the URL acts as the authentication token. This is designed to be given directly to external services (e.g. as a webhook URL) so they can unblock a waiting run without needing access to your API key. The entire request body is passed as the output data to the waiting run. If the token is already completed, this is a no-op and returns `success: true`.
+
+### API reference: Sessions API
+
+- [Create session](https://trigger.dev/docs/management/sessions/create.md): Create a Session and trigger its first run in one atomic call. A Session is the durable identity for a bi-directional stream of records (the `.in` and `.out` channels) that survives across the runs processing it. Idempotent on `externalId` within an environment. Calling create again with an `externalId` that already maps to an open session returns the existing session with `isCached: true` and `201` becomes `200`. Reusing an `externalId` whose session is already closed or expired returns `409`. Authorize with a secret key, or a public token carrying `write:sessions` for the session you are creating.
+- [List sessions](https://trigger.dev/docs/management/sessions/list.md): List sessions in the current environment, newest first. Filter by type, tags, task identifier, external id, status, and creation window. Use cursor-based pagination with `page[after]` and `page[before]` to navigate pages. List rows omit `triggerConfig`; retrieve a single session to read it.
 - [Retrieve session](https://trigger.dev/docs/management/sessions/retrieve.md): Retrieve a single session by its friendly id (`session_…`) or your `externalId`. The response includes `triggerConfig` and the friendly `currentRunId` of the live run, if any.
-- [Update session](https://trigger.dev/docs/management/sessions/update.md): Update a session's `tags` or `metadata`. Pass `metadata: null` to clear it.
-- [Close session](https://trigger.dev/docs/management/sessions/close.md): Close a session. Closing is terminal and idempotent — closing an already-closed session returns the existing row unchanged. A closed session cannot be reopened, and reusing its `externalId` on create returns `409`.
+- [Update session](https://trigger.dev/docs/management/sessions/update.md): Update a session's `tags` or `metadata`. Pass `metadata: null` to clear it. Requires a secret key — a session public token cannot update a session. `externalId` is read-only after create: it cannot be changed or cleared. Sending a value different from the current one (including `null` when one is set) returns `422`; sending the same value is accepted as a no-op.
+- [Close session](https://trigger.dev/docs/management/sessions/close.md): Close a session. Closing is terminal and idempotent — closing an already-closed session returns the existing row unchanged. A closed session cannot be reopened, and reusing its `externalId` on create returns `409`. Requires a secret key — a session public token cannot close a session.
 - [Session channels](https://trigger.dev/docs/management/sessions/channels.md): The raw HTTP endpoints behind a session's .in and .out streams: append records, read them over SSE, and drain them non-streaming.
+
+### API reference: Query API
+
 - [Execute a query](https://trigger.dev/docs/management/query/execute.md): Execute a TRQL (Trigger.dev Query Language) query against your run data. TRQL is a SQL-style query language that allows you to analyze runs, calculate metrics, and export data.
 - [Get query schema](https://trigger.dev/docs/management/query/schema.md): Get the schema for TRQL queries, including all available tables, their columns, data types, descriptions, and allowed values.
 - [List dashboards](https://trigger.dev/docs/management/query/dashboards.md): List the built-in dashboards and your organization's custom dashboards, with their widgets. Built-in dashboards contain pre-built TRQL queries for common metrics like run success rates, costs, and LLM usage.
@@ -350,15 +457,25 @@
 - [Add dashboard widget](https://trigger.dev/docs/management/query/add-dashboard-widget.md): Add a widget to a custom dashboard. Without a position it is placed full width at the bottom.
 - [Update dashboard widget](https://trigger.dev/docs/management/query/update-dashboard-widget.md): Change a widget's title, query, display or position.
 - [Delete dashboard widget](https://trigger.dev/docs/management/query/delete-dashboard-widget.md): Remove a widget from a custom dashboard.
+
+### Guides & examples: Introduction
+
 - [Frameworks, guides and examples](https://trigger.dev/docs/guides/introduction.md): A growing list of guides and examples to get the most out of Trigger.dev.
+
+### Guides & examples: AI agents
+
 - [AI agents overview](https://trigger.dev/docs/guides/ai-agents/overview.md): Real world AI agent example tasks using Trigger.dev
 - [Build a chat agent](https://trigger.dev/docs/guides/ai-agents/chat-agent.md): Create a durable, multi-turn chat agent with chat.agent(), then add tools to it like any AI SDK agent.
+- [Deploy a breaking change to a chat agent](https://trigger.dev/docs/guides/ai-agents/deploy-a-breaking-change.md): Ship a change that older versions of your agent can't handle, such as a database migration or a removed tool, without leaving any chat running the old code.
 - [Generate and translate copy](https://trigger.dev/docs/guides/ai-agents/generate-translate-copy.md): Create an AI agent workflow that generates and translates copy
 - [Route a question to a different AI model](https://trigger.dev/docs/guides/ai-agents/route-question.md): Create an AI agent workflow that routes a question to a different AI model depending on its complexity
 - [Respond to customer inquiry and check for inappropriate content](https://trigger.dev/docs/guides/ai-agents/respond-and-check-content.md): Create an AI agent workflow that responds to customer inquiries while checking if their text is inappropriate
 - [Translate text and refine it based on feedback](https://trigger.dev/docs/guides/ai-agents/translate-and-refine.md): This guide will show you how to create a task that translates text and refines it based on feedback.
 - [Verify a news article](https://trigger.dev/docs/guides/ai-agents/verify-news-article.md): Create an AI agent workflow that verifies the facts in a news article
 - [Claude Agent SDK setup guide](https://trigger.dev/docs/guides/ai-agents/claude-code-trigger.md): Build AI agents that can read files, run commands, and edit code using the Claude Agent SDK and Trigger.dev.
+
+### Guides & examples: Frameworks
+
 - [Next.js setup guide](https://trigger.dev/docs/guides/frameworks/nextjs.md): This guide will show you how to setup Trigger.dev in your existing Next.js project, test an example task, and view the run.
 - [Node.js setup guide](https://trigger.dev/docs/guides/frameworks/nodejs.md): This guide will show you how to setup Trigger.dev in your existing Node.js project, test an example task, and view the run.
 - [Bun guide](https://trigger.dev/docs/guides/frameworks/bun.md): This guide will show you how to setup Trigger.dev in your existing Bun project, test an example task, and view the run.
@@ -366,6 +483,9 @@
 - [SvelteKit setup guide](https://trigger.dev/docs/guides/community/sveltekit.md): A plugin for SvelteKit to integrate with Trigger.dev.
 - [Remix setup guide](https://trigger.dev/docs/guides/frameworks/remix.md): This guide will show you how to setup Trigger.dev in your existing Remix project, test an example task, and view the run.
 - [Custom webhook handler with Remix](https://trigger.dev/docs/guides/frameworks/remix-webhooks.md): Handle a webhook in your own Remix action and trigger a task from it.
+
+### Guides & examples: Guides
+
 - [Drizzle setup guide](https://trigger.dev/docs/guides/frameworks/drizzle.md): This guide will show you how to set up Drizzle ORM with Trigger.dev
 - [Prisma setup guide](https://trigger.dev/docs/guides/frameworks/prisma.md): This guide will show you how to set up Prisma with Trigger.dev
 - [Nango OAuth with Trigger.dev](https://trigger.dev/docs/guides/frameworks/nango.md): Use Nango to authenticate API calls inside a Trigger.dev task, no token management required.
@@ -374,11 +494,17 @@
 - [Triggering tasks from Supabase edge functions](https://trigger.dev/docs/guides/frameworks/supabase-edge-functions-basic.md): This guide will show you how to trigger a task from a Supabase edge function, and then view the run in our dashboard.
 - [Triggering tasks from Supabase Database Webhooks](https://trigger.dev/docs/guides/frameworks/supabase-edge-functions-database-webhooks.md): This guide shows you how to trigger a transcribing task when a row is added to a table in a Supabase database, using a Database Webhook and Edge Function.
 - [Authenticating Supabase tasks: JWTs and service roles](https://trigger.dev/docs/guides/frameworks/supabase-authentication.md): Learn how to authenticate Supabase tasks using JWTs for Row Level Security (RLS) or service role keys for admin access.
+
+### Guides & examples: Use cases
+
 - [Use cases](https://trigger.dev/docs/guides/use-cases/overview.md): Explore common use cases for Trigger.dev including data processing, media workflows, marketing automation, and AI generation
 - [Data processing & ETL workflows](https://trigger.dev/docs/guides/use-cases/data-processing-etl.md): Learn how to use Trigger.dev for data processing and ETL (Extract, Transform, Load), including web scraping, database synchronization, batch enrichment and more.
 - [AI media generation workflows](https://trigger.dev/docs/guides/use-cases/media-generation.md): Learn how to use Trigger.dev for AI media generation including image creation, video synthesis, audio generation, and multi-modal content workflows
 - [Media processing workflows](https://trigger.dev/docs/guides/use-cases/media-processing.md): Learn how to use Trigger.dev for media processing including video transcoding, image optimization, audio transformation, and document conversion.
 - [Marketing workflows](https://trigger.dev/docs/guides/use-cases/marketing.md): Learn how to use Trigger.dev for marketing workflows, including drip campaigns, behavioral triggers, personalization engines, and AI-powered content workflows
+
+### Guides & examples: Example projects
+
 - [Automated website monitoring with Anchor Browser](https://trigger.dev/docs/guides/example-projects/anchor-browser-web-scraper.md): Automated web monitoring using Trigger.dev's task scheduling and Anchor Browser's AI-powered browser automation.
 - [Ask Trigger chat agent](https://trigger.dev/docs/guides/example-projects/ask-trigger-chat-agent.md): Build a chat agent that teaches Trigger.dev by drawing interactive node-graphs, quizzes and cards, using chat.agent(), generative UI with json-render, live docs grounding through an MCP server, and a Next.js frontend.
 - [Next.js Batch LLM Evaluator](https://trigger.dev/docs/guides/example-projects/batch-llm-evaluator.md): This example Next.js project evaluates multiple LLM models using the Vercel AI SDK and streams updates to the frontend using Trigger.dev Realtime.
@@ -400,11 +526,17 @@
 - [Smart Spreadsheet](https://trigger.dev/docs/guides/example-projects/smart-spreadsheet.md): An AI-powered company enrichment tool that uses Exa search and Claude to extract verified company data with source attribution.
 - [Turborepo monorepo with Prisma](https://trigger.dev/docs/guides/example-projects/turborepo-monorepo-prisma.md): Two example projects demonstrating how to use Prisma and Trigger.dev in a Turborepo monorepo setup.
 - [Deep research agent using Vercel's AI SDK](https://trigger.dev/docs/guides/example-projects/vercel-ai-sdk-deep-research.md): Deep research agent which generates comprehensive PDF reports using Vercel's AI SDK.
+
+### Guides & examples: Python guides
+
 - [OpenAI Agents SDK for Python guardrails](https://trigger.dev/docs/guides/example-projects/openai-agent-sdk-guardrails.md): This example project demonstrates how to implement different types of guardrails using the OpenAI Agent SDK for Python with Trigger.dev.
 - [Python image processing example](https://trigger.dev/docs/guides/python/python-image-processing.md): Learn how to use Trigger.dev with Python to process images from URLs and upload them to S3.
 - [Convert documents to markdown using Python and MarkItDown](https://trigger.dev/docs/guides/python/python-doc-to-markdown.md): Learn how to use Trigger.dev with Python to convert documents to markdown using MarkItDown.
 - [Python headless browser web crawler example](https://trigger.dev/docs/guides/python/python-crawl4ai.md): Learn how to use Python, Crawl4AI and Playwright to create a headless browser web crawler with Trigger.dev.
 - [Python PDF form extractor example](https://trigger.dev/docs/guides/python/python-pdf-form-extractor.md): Learn how to use Trigger.dev with Python to extract form data from PDF files.
+
+### Guides & examples: Example tasks
+
 - [Transcribe audio using Deepgram](https://trigger.dev/docs/guides/examples/deepgram-transcribe-audio.md): This example will show you how to transcribe audio using Deepgram's speech recognition API with Trigger.dev.
 - [Convert an image to a cartoon using Fal.ai](https://trigger.dev/docs/guides/examples/fal-ai-image-to-cartoon.md): This example task generates an image from a URL using Fal.ai and uploads it to Cloudflare R2.
 - [Generate an image from a prompt using Fal.ai and Trigger.dev Realtime](https://trigger.dev/docs/guides/examples/fal-ai-realtime.md): This example task generates an image from a prompt using Fal.ai and shows the progress of the task on the frontend using Trigger.dev Realtime.
@@ -428,17 +560,15 @@
 - [Uploading files to Supabase Storage](https://trigger.dev/docs/guides/examples/supabase-storage-upload.md): This example demonstrates how to upload files to Supabase Storage using Trigger.dev.
 - [Using the Vercel AI SDK](https://trigger.dev/docs/guides/examples/vercel-ai-sdk.md): This example demonstrates how to use the Vercel AI SDK with Trigger.dev.
 - [Syncing environment variables from your Vercel projects](https://trigger.dev/docs/guides/examples/vercel-sync-env-vars.md): This example demonstrates how to sync environment variables from your Vercel project to Trigger.dev.
+
+### Guides & examples: Community packages
+
 - [dotenvx](https://trigger.dev/docs/guides/community/dotenvx.md): A dotenvx package for Trigger.dev.
 - [Fatima](https://trigger.dev/docs/guides/community/fatima.md): A Fatima package for Trigger.dev.
 - [Rate limiter](https://trigger.dev/docs/guides/community/rate-limiter.md): A rate limiter for Trigger.dev.
+- [SvelteKit setup guide](https://trigger.dev/docs/guides/community/sveltekit.md): A plugin for SvelteKit to integrate with Trigger.dev.
+
+### Guides & examples: Migration guides
+
 - [Migrating from n8n](https://trigger.dev/docs/migration-n8n.md): A practical guide for moving your n8n workflows to Trigger.dev
 - [Migrating from v3](https://trigger.dev/docs/migrating-from-v3.md): What's new in v4, how to migrate, and breaking changes.
-
-## OpenAPI Specs
-
-- [openapi](/docs/openapi.yml)
-- [package](/docs/package.json)
-- [v3-openapi](/docs/v3-openapi.yaml)
-
-
-This documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform.
