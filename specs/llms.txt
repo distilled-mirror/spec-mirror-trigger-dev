@@ -37,6 +37,7 @@
 - [Types](https://trigger.dev/docs/ai-chat/types.md): TypeScript types for AI Agents, UI messages, and the frontend transport.
 - [Custom agents](https://trigger.dev/docs/ai-chat/custom-agents.md): Build chat agents without chat.agent()'s managed lifecycle: register with chat.customAgent(), then drive turns with the createSession iterator or a hand-rolled loop.
 - [How the AI Agents SDK works](https://trigger.dev/docs/ai-chat/how-it-works.md): End-to-end mechanics of a chat.agent turn: the two durable channels per session, the long-lived task that reads and writes them, and how a chat survives refreshes, deploys, and idle gaps.
+- [Agents are only billed while they're working](https://trigger.dev/docs/ai-chat/agent-compute-costs.md): You don't pay for compute while your AI agent waits for a user reply, an approval or a webhook. See what stops billing, what keeps an agent billed, and when an idle agent's run ends.
 - [Prompts](https://trigger.dev/docs/ai/prompts.md): Define prompt templates as code, version them on deploy, and override from the dashboard without redeploying.
 - [LLM observability](https://trigger.dev/docs/ai/observability.md): Capture Vercel AI SDK calls in a task as spans in the run trace, with model, token usage, cost, and latency. Link calls to prompt versions and query usage across runs.
 - [Fast starts](https://trigger.dev/docs/ai-chat/fast-starts.md): Two ways to cut first-turn TTFC: Preload eagerly triggers the run before the first message; Head Start runs step 1 in your warm server while the agent boots in parallel.
@@ -217,7 +218,6 @@
 
 - [Deployment](https://trigger.dev/docs/deployment/overview.md): Learn how to deploy your tasks to Trigger.dev.
 - [Environment Variables](https://trigger.dev/docs/deploy-environment-variables.md): Any environment variables used in your tasks need to be added so the deployed code will run successfully.
-- [Agent Vault](https://trigger.dev/docs/vault.md): Authenticate outbound requests without exposing secrets to your builds or task code.
 - [CI / GitHub Actions](https://trigger.dev/docs/github-actions.md): Deploy your tasks from CI using trusted deploys or an environment API key.
 - [Trusted publishing](https://trigger.dev/docs/deployment/trusted-publishing.md): Deploy from GitHub Actions without storing a Trigger.dev API key.
 - [Preview branches](https://trigger.dev/docs/deployment/preview-branches.md): Create isolated environments for each branch of your code, allowing you to test changes before merging to production. You can create preview branches manually or automatically from your git branches.
@@ -243,7 +243,7 @@
 - [Trigger tasks from React](https://trigger.dev/docs/realtime/react-hooks/triggering.md): Trigger tasks from React components and optionally subscribe to their progress or stream their output.
 - [Run updates in React](https://trigger.dev/docs/realtime/react-hooks/subscribe.md): Build progress bars, status indicators, and live dashboards by subscribing to run updates from React components.
 - [Stream data to React (AI, files, progress)](https://trigger.dev/docs/realtime/react-hooks/streams.md): Display AI/LLM output token by token, stream file chunks, or pipe any continuous data from a task into your React components.
-- [Read a session channel in React](https://trigger.dev/docs/realtime/react-hooks/session-stream.md): Subscribe to a session's output or input channel from React with useSessionStream: accumulate records, resume from a cursor, and read only the latest.
+- [Read a session channel in React](https://trigger.dev/docs/realtime/react-hooks/session-stream.md): Subscribe to a session's output channel from React with useSessionStream: accumulate records, resume from a cursor, and read only the latest.
 - [SWR hooks](https://trigger.dev/docs/realtime/react-hooks/swr.md): Fetch and cache data using SWR-based hooks
 - [useWaitToken](https://trigger.dev/docs/realtime/react-hooks/use-wait-token.md): Use the useWaitToken hook to complete a wait token from a React component
 - [Subscribe to tasks from your backend](https://trigger.dev/docs/realtime/backend/overview.md): Subscribe to run progress, stream AI output, and react to task status changes from your backend code or other tasks.
@@ -301,6 +301,7 @@
 - [Self-hosting overview](https://trigger.dev/docs/self-hosting/overview.md): You can self-host Trigger.dev on your own infrastructure.
 - [Docker compose](https://trigger.dev/docs/self-hosting/docker.md): You can self-host Trigger.dev on your own infrastructure using Docker.
 - [Kubernetes](https://trigger.dev/docs/self-hosting/kubernetes.md): Deploy Trigger.dev to Kubernetes with our official Helm chart - one command for evaluation, external datastores for production.
+- [Self-hosting buffered tasks](https://trigger.dev/docs/self-hosting/buffered-tasks.md): Run buffered tasks on a self-hosted instance: check your object store and its permissions, add consumer processes, size them, and know what happens when a dependency fails or you turn the feature off.
 - [Security & vulnerability reporting](https://trigger.dev/docs/self-hosting/security.md): How to report security issues in Trigger.dev, our response targets, and how self-hosters receive security notices.
 - [Webapp](https://trigger.dev/docs/self-hosting/env/webapp.md): Environment variables for the webapp container.
 - [Supervisor](https://trigger.dev/docs/self-hosting/env/supervisor.md): Environment variables for the supervisor container.
@@ -506,7 +507,9 @@
 ### Guides & examples: Example projects
 
 - [Automated website monitoring with Anchor Browser](https://trigger.dev/docs/guides/example-projects/anchor-browser-web-scraper.md): Automated web monitoring using Trigger.dev's task scheduling and Anchor Browser's AI-powered browser automation.
+- [API change notifier with GitHub approval](https://trigger.dev/docs/guides/example-projects/api-change-notifier.md): An AI agent that works out which API customers a merged pull request breaks, drafts a note to each of them, and sends nothing until someone merges a docs PR. Uses a hosted GitHub webhook endpoint and a webhook waiter.
 - [Ask Trigger chat agent](https://trigger.dev/docs/guides/example-projects/ask-trigger-chat-agent.md): Build a chat agent that teaches Trigger.dev by drawing interactive node-graphs, quizzes and cards, using chat.agent(), generative UI with json-render, live docs grounding through an MCP server, and a Next.js frontend.
+- [How to trigger an AI agent from a new Attio lead](https://trigger.dev/docs/guides/example-projects/attio-lead-agent.md): Trigger an AI agent from Attio webhooks. Each record.created event starts a Trigger.dev run that researches the new lead and writes a note back to Attio.
 - [Next.js Batch LLM Evaluator](https://trigger.dev/docs/guides/example-projects/batch-llm-evaluator.md): This example Next.js project evaluates multiple LLM models using the Vercel AI SDK and streams updates to the frontend using Trigger.dev Realtime.
 - [Changelog generator using Claude Agent SDK](https://trigger.dev/docs/guides/example-projects/claude-changelog-generator.md): Automatically generate changelogs from your git commit history using the Claude Agent SDK and Trigger.dev.
 - [Claude GitHub wiki](https://trigger.dev/docs/guides/example-projects/claude-github-wiki.md): Ask questions about any public GitHub repository and get AI-powered analysis using the Claude Agent SDK and Trigger.dev.
@@ -523,6 +526,7 @@
 - [Image generation with Fal.ai and Trigger.dev Realtime](https://trigger.dev/docs/guides/example-projects/realtime-fal-ai.md): This example Next.js project generates an image from a prompt using Fal.ai and shows the progress of the task on the frontend using Trigger.dev Realtime.
 - [How to connect Trigger.dev AI agents with Recall.ai meeting agents](https://trigger.dev/docs/guides/example-projects/recall-meeting-agent.md): Put a Trigger.dev agent in a Google Meet, Zoom or Teams call with Recall.ai. It hears every sentence through a webhook, and speaks and screenshares through a web page you host.
 - [Resend email agent with Slack approval](https://trigger.dev/docs/guides/example-projects/resend-email-agent.md): An AI agent that drafts replies to a Resend inbox and sends nothing until you approve it in Slack. Uses hosted webhooks for Resend and Slack, and wait tokens to pause each email thread until you click Send.
+- [How to connect Resend Inboxes to Trigger.dev AI agents](https://trigger.dev/docs/guides/example-projects/resend-inboxes-agent.md): Build an AI email agent with Resend Inboxes. Each inbound email webhook goes to one Trigger.dev agent session per thread, which replies in that thread.
 - [Smart Spreadsheet](https://trigger.dev/docs/guides/example-projects/smart-spreadsheet.md): An AI-powered company enrichment tool that uses Exa search and Claude to extract verified company data with source attribution.
 - [Turborepo monorepo with Prisma](https://trigger.dev/docs/guides/example-projects/turborepo-monorepo-prisma.md): Two example projects demonstrating how to use Prisma and Trigger.dev in a Turborepo monorepo setup.
 - [Deep research agent using Vercel's AI SDK](https://trigger.dev/docs/guides/example-projects/vercel-ai-sdk-deep-research.md): Deep research agent which generates comprehensive PDF reports using Vercel's AI SDK.
