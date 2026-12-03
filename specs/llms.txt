@@ -281,7 +281,7 @@
 ### Documentation: Using the Dashboard
 
 - [Run tests](https://trigger.dev/docs/run-tests.md): You can use the dashboard to run a test of your tasks.
-- [Alerts](https://trigger.dev/docs/troubleshooting-alerts.md): Get alerted when runs or deployments fail, or when deployments succeed.
+- [Alerts](https://trigger.dev/docs/troubleshooting-alerts.md): Get notified by email, Slack or webhook when runs, errors, health, limits or a query need your attention. Group alerts, manage channels and replace legacy alerts.
 - [Billing limits and alerts](https://trigger.dev/docs/billing-limits.md): Set a monthly compute spend cap for your organization and get email alerts before you reach it.
 - [Replaying](https://trigger.dev/docs/replaying.md): A replay is a copy of a run with the same payload that runs on the current version of the environment. This is useful if something went wrong and you want to try again with your current code.
 - [Bulk actions in the dashboard](https://trigger.dev/docs/bulk-actions.md): Replay or cancel multiple runs from the dashboard using filters or selected run IDs.
