@@ -2,7 +2,7 @@
 title: "API keys"
 description: "Authenticate backend requests with environment-specific API keys."
 url: "https://trigger.dev/docs/apikeys"
-last_updated: 2026-11-30
+last_updated: 2026-12-03
 section: "Documentation"
 group: "Fundamentals"
 related:
@@ -161,6 +161,18 @@ The key must belong to the target environment. Use a Production key with `--env 
 > The deploy CLI reads environment API keys from `TRIGGER_ACCESS_TOKEN`, not
 > `TRIGGER_SECRET_KEY`. Setting an API key in `TRIGGER_ACCESS_TOKEN` takes precedence over a saved
 > CLI login.
+
+## Use other CLI commands with an API key
+
+`dev`, `dev archive`, `env`, `runs`, `tasks trigger`, `webhooks secret` and `report` also accept an environment API key in `TRIGGER_ACCESS_TOKEN`. Each command acts on the key's environment, so pass a matching `--env`.
+
+For `dev`, use a key with no restrictions from a Development environment. Your tasks receive this key as `TRIGGER_SECRET_KEY` while they run, so it needs the same access as the environment's secret key. Dev branches created with `dev --branch` belong to the member who owns that Development environment, and count toward their branch limit. The key can archive only those branches.
+
+**npm**
+
+```bash npm
+TRIGGER_ACCESS_TOKEN="tr_dev_sk_…" npx trigger.dev@latest dev --branch agent-1
+```
 
 ## Restrict a key to IP addresses
 
