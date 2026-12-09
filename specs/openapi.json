@@ -64,7 +64,7 @@
         "x-codeSamples": [
           {
             "lang": "typescript",
-            "source": "import { schedules } from \"@trigger.dev/sdk\";\n\nconst schedule = await schedules.create({\n  task: 'my-task',\n  cron: '0 0 * * *'\n  deduplicationKey: 'my-schedule',\n  timezone: 'America/New_York'\n});"
+            "source": "import { schedules } from \"@trigger.dev/sdk\";\n\nconst schedule = await schedules.create({\n  task: 'my-task',\n  cron: '0 0 * * *',\n  deduplicationKey: 'my-schedule',\n  timezone: 'America/New_York'\n});"
           }
         ]
       },
@@ -758,11 +758,6 @@
           }
         ],
         "x-codeSamples": [
-          {
-            "lang": "typescript",
-            "label": "SDK",
-            "source": "import { runs } from \"@trigger.dev/sdk\";\n\nawait runs.addTags(\"run_1234\", [\"tag-1\", \"tag-2\"]);"
-          },
           {
             "lang": "typescript",
             "label": "Fetch",
@@ -3320,7 +3315,7 @@
         "x-codeSamples": [
           {
             "lang": "typescript",
-            "source": "import { runs } from \"@trigger.dev/sdk\";\n\nconst result = await runs.retrieve(\"run_1234\");\n\n// We include boolean helpers to check the status of the run\n// (isSuccess, isFailed, isCompleted, etc.)\nif (result.isSuccess) {\n  console.log(\"Run was successful with output\", result.output);\n}\n\n// You also have access to the run status that includes more granular information\nconsole.log(\"Run status:\", result.status);\n\n// You can access the payload and output\nconsole.log(\"Payload:\", result.payload);\nconsole.log(\"Output:\", result.output);\n\n// You can also access the attempts, which will give you information about errors (if they exist)\nfor (const attempt of result.attempts) {\n  if (attempt.status === \"FAILED\") {\n    console.log(\"Attempt failed with error:\", attempt.error);\n  }\n}"
+            "source": "import { runs } from \"@trigger.dev/sdk\";\n\nconst result = await runs.retrieve(\"run_1234\");\n\n// We include boolean helpers to check the status of the run\n// (isSuccess, isFailed, isCompleted, etc.)\nif (result.isSuccess) {\n  console.log(\"Run was successful with output\", result.output);\n}\n\n// You also have access to the run status that includes more granular information\nconsole.log(\"Run status:\", result.status);\n\n// You can access the payload and output\nconsole.log(\"Payload:\", result.payload);\nconsole.log(\"Output:\", result.output);\n\n// You can see how many attempts the run has made, and the error if it failed\nconsole.log(\"Attempts:\", result.attemptCount);\n\nif (result.error) {\n  console.log(\"Run failed with error:\", result.error);\n}"
           }
         ]
       }
@@ -3895,9 +3890,13 @@
                 "type": "object",
                 "properties": {
                   "variables": {
-                    "type": "array",
-                    "items": {
-                      "$ref": "#/components/schemas/EnvVar"
+                    "type": "object",
+                    "description": "The variables to import, as a map of name to value.",
+                    "additionalProperties": {
+                      "type": "string"
+                    },
+                    "example": {
+                      "SLACK_API_KEY": "slack_123456"
                     }
                   },
                   "override": {
@@ -4340,15 +4339,15 @@
         "x-codeSamples": [
           {
             "lang": "typescript",
-            "source": "import { task } from \"@trigger.dev/sdk\";\n\nexport const myTask = await task({\n  id: \"my-task\",\n  run: async (payload: { message: string }) => {\n    console.log(\"Hello, world!\");\n  }\n});\n\n// Somewhere else in your code\nawait myTask.trigger({ message: \"Hello, world!\" }, {\n  idempotencyKey: \"unique-key-123\",\n  concurrencyKey: \"user123-task\",\n  queue: {\n    name: \"my-task-queue\",\n    concurrencyLimit: 5\n  },\n});"
+            "source": "import { task } from \"@trigger.dev/sdk\";\n\nexport const myTask = await task({\n  id: \"my-task\",\n  run: async (payload: { message: string }) => {\n    console.log(\"Hello, world!\");\n  }\n});\n\n// Somewhere else in your code\nawait myTask.trigger({ message: \"Hello, world!\" }, {\n  idempotencyKey: \"unique-key-123\",\n  concurrencyKey: \"user123-task\",\n  queue: \"my-task-queue\",\n});"
           },
           {
             "lang": "curl",
-            "source": "curl -X POST \"https://api.trigger.dev/api/v1/tasks/my-task/trigger\" \\\n  -H \"Content-Type: application/json\" \\\n  -H \"Authorization: Bearer tr_dev_sk_1234\" \\\n  -d '{\n        \"payload\": {\n          \"message\": \"Hello, world!\"\n        },\n        \"context\": {\n          \"user\": \"user123\"\n        },\n        \"options\": {\n          \"queue\": {\n            \"name\": \"default\",\n            \"concurrencyLimit\": 5\n          },\n          \"concurrencyKey\": \"user123-task\",\n          \"idempotencyKey\": \"unique-key-123\"\n        }\n      }'"
+            "source": "curl -X POST \"https://api.trigger.dev/api/v1/tasks/my-task/trigger\" \\\n  -H \"Content-Type: application/json\" \\\n  -H \"Authorization: Bearer tr_dev_sk_1234\" \\\n  -d '{\n        \"payload\": {\n          \"message\": \"Hello, world!\"\n        },\n        \"context\": {\n          \"user\": \"user123\"\n        },\n        \"options\": {\n          \"queue\": {\n            \"name\": \"default\"\n          },\n          \"concurrencyKey\": \"user123-task\",\n          \"idempotencyKey\": \"unique-key-123\"\n        }\n      }'"
           },
           {
             "lang": "python",
-            "source": "import requests\n\nurl = \"https://api.trigger.dev/api/v1/tasks/my-task/trigger\"\nheaders = {\n    \"Content-Type\": \"application/json\",\n    \"Authorization\": \"Bearer tr_dev_sk_1234\"\n}\ndata = {\n    \"payload\": {\n        \"message\": \"Hello, world!\"\n    },\n    \"context\": {\n        \"user\": \"user123\"\n    },\n    \"options\": {\n        \"queue\": {\n            \"name\": \"default\",\n            \"concurrencyLimit\": 5\n        },\n        \"concurrencyKey\": \"user123-task\",\n        \"idempotencyKey\": \"unique-key-123\"\n    }\n}\n\nresponse = requests.post(url, headers=headers, json=data)\nprint(response.json())"
+            "source": "import requests\n\nurl = \"https://api.trigger.dev/api/v1/tasks/my-task/trigger\"\nheaders = {\n    \"Content-Type\": \"application/json\",\n    \"Authorization\": \"Bearer tr_dev_sk_1234\"\n}\ndata = {\n    \"payload\": {\n        \"message\": \"Hello, world!\"\n    },\n    \"context\": {\n        \"user\": \"user123\"\n    },\n    \"options\": {\n        \"queue\": {\n            \"name\": \"default\"\n        },\n        \"concurrencyKey\": \"user123-task\",\n        \"idempotencyKey\": \"unique-key-123\"\n    }\n}\n\nresponse = requests.post(url, headers=headers, json=data)\nprint(response.json())"
           }
         ]
       }
@@ -4363,7 +4362,7 @@
         "x-trigger-access": "batchTrigger:tasks",
         "operationId": "batch_trigger_task_by_id_v1",
         "summary": "Batch trigger a specific task",
-        "description": "Batch trigger a specific task with up to 1,000 payloads. All items in the batch run the same task.",
+        "description": "Batch trigger a specific task with up to 100 payloads. All items in the batch run the same task. The request body can be at most 3MB. To trigger up to 1,000 items, use `batchTrigger()` in SDK 4.3.1+.",
         "requestBody": {
           "required": true,
           "content": {
@@ -4376,8 +4375,8 @@
                 "properties": {
                   "items": {
                     "type": "array",
-                    "description": "An array of payloads to trigger the task with (max 1,000 items).",
-                    "maxItems": 1000,
+                    "description": "An array of payloads to trigger the task with (max 100 items).",
+                    "maxItems": 100,
                     "items": {
                       "$ref": "#/components/schemas/TriggerTaskRequestBody"
                     }
@@ -4518,11 +4517,11 @@
         "x-codeSamples": [
           {
             "lang": "typescript",
-            "source": "import { task } from \"@trigger.dev/sdk\";\n\nexport const myTask = await task({\n  id: \"my-task\",\n  run: async (payload: { message: string }) => {\n    console.log(\"Hello, world!\");\n  }\n});\n\n// Somewhere else in your code\nawait myTask.batchTrigger([\n  {\n    payload: { message: \"Hello, world!\" },\n    options: {\n      idempotencyKey: \"unique-key-123\",\n      concurrencyKey: \"user-123-task\",\n      queue: {\n        name: \"my-task-queue\",\n        concurrencyLimit: 5\n      }\n    }\n  }\n]);"
+            "source": "import { task } from \"@trigger.dev/sdk\";\n\nexport const myTask = await task({\n  id: \"my-task\",\n  run: async (payload: { message: string }) => {\n    console.log(\"Hello, world!\");\n  }\n});\n\n// Somewhere else in your code\nawait myTask.batchTrigger([\n  {\n    payload: { message: \"Hello, world!\" },\n    options: {\n      idempotencyKey: \"unique-key-123\",\n      concurrencyKey: \"user-123-task\",\n      queue: \"my-task-queue\"\n    }\n  }\n]);"
           },
           {
             "lang": "curl",
-            "source": "curl -X POST \"https://api.trigger.dev/api/v1/tasks/batch\" \\\n  -H \"Content-Type: application/json\" \\\n  -H \"Authorization: Bearer tr_dev_sk_1234\" \\\n  -d '{\n        \"items\": [\n          {\n            \"task\": \"my-task\",\n            \"payload\": {\n              \"message\": \"Hello, world!\"\n            },\n            \"context\": {\n              \"user\": \"user123\"\n            },\n            \"options\": {\n              \"queue\": {\n                \"name\": \"default\",\n                \"concurrencyLimit\": 5\n              },\n              \"concurrencyKey\": \"user123-task\",\n              \"idempotencyKey\": \"unique-key-123\"\n            }\n          }\n        ]\n      }'"
+            "source": "curl -X POST \"https://api.trigger.dev/api/v1/tasks/batch\" \\\n  -H \"Content-Type: application/json\" \\\n  -H \"Authorization: Bearer tr_dev_sk_1234\" \\\n  -d '{\n        \"items\": [\n          {\n            \"task\": \"my-task\",\n            \"payload\": {\n              \"message\": \"Hello, world!\"\n            },\n            \"context\": {\n              \"user\": \"user123\"\n            },\n            \"options\": {\n              \"queue\": {\n                \"name\": \"default\"\n              },\n              \"concurrencyKey\": \"user123-task\",\n              \"idempotencyKey\": \"unique-key-123\"\n            }\n          }\n        ]\n      }'"
           }
         ]
       }
@@ -8726,12 +8725,6 @@
           "name": {
             "type": "string",
             "description": "You can define a shared queue and then pass the name in to your task."
-          },
-          "concurrencyLimit": {
-            "type": "integer",
-            "minimum": 0,
-            "maximum": 1000,
-            "description": "An optional property that specifies the maximum number of concurrent run executions. If this property is omitted, the task can potentially use up the full concurrency of an environment."
           }
         }
       },
@@ -9538,15 +9531,17 @@
                 "enum": [
                   "PENDING_VERSION",
                   "QUEUED",
+                  "DEQUEUED",
                   "EXECUTING",
-                  "REATTEMPTING",
-                  "FROZEN",
+                  "WAITING",
                   "COMPLETED",
                   "CANCELED",
                   "FAILED",
                   "CRASHED",
-                  "INTERRUPTED",
-                  "SYSTEM_FAILURE"
+                  "SYSTEM_FAILURE",
+                  "DELAYED",
+                  "EXPIRED",
+                  "TIMED_OUT"
                 ]
               },
               {
@@ -9556,15 +9551,17 @@
                   "enum": [
                     "PENDING_VERSION",
                     "QUEUED",
+                    "DEQUEUED",
                     "EXECUTING",
-                    "REATTEMPTING",
-                    "FROZEN",
+                    "WAITING",
                     "COMPLETED",
                     "CANCELED",
                     "FAILED",
                     "CRASHED",
-                    "INTERRUPTED",
-                    "SYSTEM_FAILURE"
+                    "SYSTEM_FAILURE",
+                    "DELAYED",
+                    "EXPIRED",
+                    "TIMED_OUT"
                   ]
                 }
               }
@@ -10465,14 +10462,16 @@
             "type": "object",
             "properties": {
               "from": {
-                "type": "string",
-                "format": "date-time",
-                "description": "The start date to filter the sessions by."
+                "type": "integer",
+                "format": "int64",
+                "description": "The start of the window, as a Unix timestamp in milliseconds.",
+                "example": 1735689600000
               },
               "to": {
-                "type": "string",
-                "format": "date-time",
-                "description": "The end date to filter the sessions by."
+                "type": "integer",
+                "format": "int64",
+                "description": "The end of the window, as a Unix timestamp in milliseconds.",
+                "example": 1735776000000
               },
               "period": {
                 "type": "string",
@@ -10800,6 +10799,7 @@
           {
             "type": "object",
             "required": [
+              "attemptCount",
               "attempts"
             ],
             "properties": {
@@ -10893,8 +10893,19 @@
                   }
                 }
               },
+              "attemptCount": {
+                "type": "integer",
+                "description": "The number of attempts the run has made.",
+                "example": 1
+              },
+              "error": {
+                "$ref": "#/components/schemas/SerializedError",
+                "description": "The error from the run, if it failed."
+              },
               "attempts": {
                 "type": "array",
+                "deprecated": true,
+                "description": "Always an empty array. Use `attemptCount` and `error` instead.",
                 "items": {
                   "type": "object",
                   "required": [

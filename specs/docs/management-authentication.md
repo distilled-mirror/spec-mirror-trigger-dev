@@ -2,7 +2,7 @@
 title: "Authentication"
 description: "Authenticating with the Trigger.dev management API"
 url: "https://trigger.dev/docs/management/authentication"
-last_updated: 2026-11-12
+last_updated: 2026-12-08
 section: "API reference"
 group: "API reference"
 related:
@@ -94,11 +94,11 @@ Consult the following table to see which endpoints support each authentication m
 
 ### Environment API key
 
-Create a named environment API key with the narrowest access preset that supports your integration. Pass it through the `accessToken` option or `TRIGGER_SECRET_KEY` environment variable. Read the [API Keys guide](https://trigger.dev/docs/apikeys.md) for available presets and task restrictions.
+Create a named environment API key with the narrowest access preset that supports your integration. Pass it through the `accessToken` option or `TRIGGER_SECRET_KEY` environment variable. Read the [API Keys guide](https://trigger.dev/docs/apikeys.md) for available presets and task restrictions, and [Key format](https://trigger.dev/docs/apikeys.md#key-format) to tell a key's environment from its prefix.
 
 ### Personal Access Token (PAT)
 
-A PAT is a token associated with a specific user, and gives access to all the orgs, projects, and environments that the user has access to. You can identify a PAT by the `tr_pat_` prefix. Because a PAT does not scope access to a specific environment, you must provide the `projectRef` argument when using a PAT (and sometimes the environment as well).
+A PAT is a token associated with a specific user, and gives access to all the orgs, projects, and environments that the user has access to. You can identify a PAT by the `tr_pat_` prefix. Newer PATs have 42 characters after the prefix, ending in a checksum; earlier ones have 40 and keep working. Because a PAT does not scope access to a specific environment, you must provide the `projectRef` argument when using a PAT (and sometimes the environment as well).
 
 For example, when uploading environment variables using a PAT, you must provide the `projectRef` and `environment` arguments:
 
@@ -116,6 +116,8 @@ await envvars.upload("proj_1234", "dev", {
   override: true,
 });
 ```
+
+If GitHub finds a PAT in a public repository, we revoke it and email its owner. See [Leaked API keys](https://trigger.dev/docs/apikeys/leaked-keys.md).
 
 #### PAT expiry
 

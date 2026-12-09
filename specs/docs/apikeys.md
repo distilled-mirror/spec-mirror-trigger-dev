@@ -2,7 +2,7 @@
 title: "API keys"
 description: "Authenticate backend requests with environment-specific API keys."
 url: "https://trigger.dev/docs/apikeys"
-last_updated: 2026-12-03
+last_updated: 2026-12-08
 section: "Documentation"
 group: "Fundamentals"
 related:
@@ -24,6 +24,9 @@ related:
   - title: "Triggering"
     url: "https://trigger.dev/docs/triggering"
     rel: sibling
+  - title: "Leaked API keys"
+    url: "https://trigger.dev/docs/apikeys/leaked-keys"
+    rel: sibling
   - title: "OpenID Connect (OIDC)"
     url: "https://trigger.dev/docs/oidc"
     rel: sibling
@@ -38,9 +41,6 @@ related:
     rel: sibling
   - title: "Connect to Anthropic"
     url: "https://trigger.dev/docs/oidc/anthropic"
-    rel: sibling
-  - title: "Connect to HashiCorp Vault"
-    url: "https://trigger.dev/docs/oidc/vault"
     rel: sibling
 ---
 
@@ -164,7 +164,7 @@ The key must belong to the target environment. Use a Production key with `--env 
 
 ## Use other CLI commands with an API key
 
-`dev`, `dev archive`, `env`, `runs`, `tasks trigger`, `webhooks secret` and `report` also accept an environment API key in `TRIGGER_ACCESS_TOKEN`. Each command acts on the key's environment, so pass a matching `--env`.
+`dev`, `dev archive`, `env`, `runs`, `tasks trigger`, `webhooks secret` and `report` also accept an environment API key in `TRIGGER_ACCESS_TOKEN`. Each command acts on the key's environment, so pass a matching `--env`. This needs CLI 4.9.2 or later: earlier versions of these commands only accept a personal access token in `TRIGGER_ACCESS_TOKEN`.
 
 For `dev`, use a key with no restrictions from a Development environment. Your tasks receive this key as `TRIGGER_SECRET_KEY` while they run, so it needs the same access as the environment's secret key. Dev branches created with `dev --branch` belong to the member who owns that Development environment, and count toward their branch limit. The key can archive only those branches.
 
@@ -192,6 +192,8 @@ Give a key a list of allowed IP addresses to limit where it can be used. Request
 > working. To invalidate a root key your apps no longer use, choose **Regenerate…** and revoke
 > the previous key immediately.
 
+When you regenerate a root key, the previous key keeps working for 24 hours unless you choose **Revoke the previous key immediately**. The API keys page doesn't list the previous key during those 24 hours, so note when you regenerated.
+
 ## Change a key's access
 
 To change what an existing key can do, click the key on the API keys page to open its details, then click **Edit access**. The key's menu has the same option. Pick another preset or switch to **Custom**, then click **Save access**. The dialog lists what the key gains and loses before you confirm.
@@ -209,6 +211,8 @@ A key keeps the access it was created with. If a preset later grants more or les
 Set an expiration date when creating a key if the integration only needs temporary access. A key with a custom date works until the end of that day in UTC. An expired key stops authenticating automatically.
 
 Revoking a key takes effect immediately and cannot be reversed. Requests using the key fail, and the key can no longer create public access tokens. Create a replacement before revoking a key when you need to rotate it without interrupting the integration.
+
+If GitHub finds one of your keys in a public repository, we quarantine or revoke it automatically. If you find a leaked key yourself, revoke it right away. See [Leaked API keys](https://trigger.dev/docs/apikeys/leaked-keys.md#if-you-find-a-leak-yourself).
 
 Removing a team member does not revoke keys they created. Review and revoke their keys separately when their access changes.
 
@@ -236,6 +240,63 @@ TRIGGER_PREVIEW_BRANCH="feature/new-checkout"
 
 The SDK sends the branch automatically. When calling the API directly, send the same value in the `x-trigger-branch` header.
 
+## Key format
+
+> [!WARNING]
+> **Rolling out.** This feature is being enabled gradually and may not be available for your organization yet.
+
+A key's prefix tells you which environment it belongs to:
+
+| Prefix        | Environment |
+| ------------- | ----------- |
+| `tr_dev_`     | Development |
+| `tr_stg_`     | Staging     |
+| `tr_prod_`    | Production  |
+| `tr_preview_` | Preview     |
+
+The environment's secret key has only the environment prefix, such as `tr_prod_`. API keys you create add `sk_`, such as `tr_prod_sk_`. Personal access tokens start with `tr_pat_`, and the organization access tokens Trigger.dev creates for builds start with `tr_oat_`.
+
+Newer keys end in a 6 character checksum. It lets secret scanners, such as GitHub secret scanning, recognize a Trigger.dev key without calling our API, with very few false positives. The checksum isn't secret and doesn't make the key any harder to guess.
+
+| Credential                            | Characters after the prefix (newer keys)     | Characters after the prefix (earlier keys) |
+| ------------------------------------- | -------------------------------------------- | ------------------------------------------ |
+| Secret key and API key                | 30: 24 random, then the 6 character checksum | 20 or 24                                   |
+| Personal or organization access token | 42: 36 random, then the 6 character checksum | 40                                         |
+
+Every character after the prefix is a letter or a digit (`0-9`, `A-Z`, `a-z`).
+
+### Checksum
+
+The checksum is calculated over everything before it, prefix included:
+
+1. Take the CRC32 (IEEE 802.3, the same CRC32 as zlib and gzip) of the key's first characters as ASCII bytes, as an unsigned 32-bit number.
+2. Write that number in base 62 with the digits `0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz`, most significant digit first.
+3. Pad it on the left with `0` to 6 characters.
+
+For example, for a key that starts `tr_prod_CaqP2y042TOouoWsf9hsSdXF`, the CRC32 is `2330631573` and the checksum is `2Xj5jp`, so the full key is those two parts joined together.
+
+```ts
+import { crc32 } from "node:zlib"; // Node.js 20.15 or later
+
+const ALPHABET = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
+
+function checksum(payload: string): string {
+  let n = crc32(payload);
+  let out = "";
+  do {
+    out = ALPHABET[n % 62] + out;
+    n = Math.floor(n / 62);
+  } while (n > 0);
+  return out.padStart(6, "0");
+}
+
+function hasValidChecksum(key: string): boolean {
+  return checksum(key.slice(0, -6)) === key.slice(-6);
+}
+```
+
+Earlier keys keep working, and you don't need to replace them. If your own code checks the format of a key, accept both lengths. Newer keys keep the same prefixes, so every CLI and SDK version accepts them.
+
 ## Self-hosting
 
 Self-hosted installations support multiple keys with **No restrictions**. The restricted access presets, custom access, saved presets and key usage are available in Trigger.dev Cloud.
@@ -253,6 +314,7 @@ Keep your instance and SDK current before creating keys. Calling a public-token 
 - Set expiration dates for temporary integrations and deployment credentials.
 - Revoke keys when an integration or team member no longer needs access.
 - Never put an API key in frontend code. Use scoped [Public Access Tokens](https://trigger.dev/docs/realtime/auth.md) for client-side access.
+- If a key is published by mistake, follow [Leaked API keys](https://trigger.dev/docs/apikeys/leaked-keys.md) to replace it.
 
 ## Next steps
 

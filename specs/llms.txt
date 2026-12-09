@@ -88,6 +88,7 @@
 - [Using runs.list() efficiently](https://trigger.dev/docs/runs/list-best-practices.md): When to use runs.list(), the patterns to avoid, and what to use instead.
 - [API keys](https://trigger.dev/docs/apikeys.md): Authenticate backend requests with environment-specific API keys.
 - [Custom API key access](https://trigger.dev/docs/apikeys/custom-access.md): Build an API key's access from presets and per-area levels, limit it to selected tasks, and save the result as a preset your organization can reuse.
+- [Leaked API keys](https://trigger.dev/docs/apikeys/leaked-keys.md): What happens when GitHub finds a Trigger.dev API key or personal access token in public, and how to replace it.
 - [OpenID Connect (OIDC)](https://trigger.dev/docs/oidc.md): Use workload identity to access external services from your tasks without storing long-lived credentials.
 - [Connect to AWS](https://trigger.dev/docs/oidc/aws.md): Assume an IAM role from your tasks without storing AWS access keys.
 - [Connect to Microsoft Azure](https://trigger.dev/docs/oidc/azure.md): Authenticate to Azure from your tasks with a federated identity credential instead of a client secret or certificate.
@@ -105,8 +106,10 @@
 ### Documentation: Building with AI
 
 - [Building with AI: overview](https://trigger.dev/docs/building-with-ai.md): Tools and resources for building Trigger.dev projects with AI coding assistants.
-- [MCP Introduction](https://trigger.dev/docs/mcp-introduction.md): Learn how to install and configure the Trigger.dev MCP Server
-- [MCP Tools](https://trigger.dev/docs/mcp-tools.md): Learn about how to use the tools available in the Trigger.dev MCP Server
+- [MCP servers](https://trigger.dev/docs/mcp-introduction.md): Connect AI assistants to Trigger.dev: the CLI MCP server for local development and deployment, the remote MCP server for monitoring, troubleshooting and managing your projects.
+- [MCP tools](https://trigger.dev/docs/mcp-tools.md): Tools of the Trigger.dev CLI MCP server, which the remote MCP server shares, with availability and confirmation marks.
+- [Remote MCP server](https://trigger.dev/docs/mcp-remote.md): Connect an AI assistant to Trigger.dev over HTTP to investigate runs, errors and queues, analyze usage, and manage resources, with confirmations your organization controls.
+- [Remote MCP server tools](https://trigger.dev/docs/mcp-remote-tools.md): Every tool on the remote MCP server, and the tools only it has: logs, errors, queues, schedules, deployments, bulk actions, alerts, webhooks and more.
 - [Skills](https://trigger.dev/docs/skills.md): Install Trigger.dev agent skills to teach any AI coding assistant how to write tasks, realtime frontends, and chat.agent AI agents.
 - [Agent rules](https://trigger.dev/docs/mcp-agent-rules.md): Trigger.dev agent rules are now agent skills, installed with the trigger.dev CLI.
 
@@ -301,6 +304,8 @@
 - [Self-hosting overview](https://trigger.dev/docs/self-hosting/overview.md): You can self-host Trigger.dev on your own infrastructure.
 - [Docker compose](https://trigger.dev/docs/self-hosting/docker.md): You can self-host Trigger.dev on your own infrastructure using Docker.
 - [Kubernetes](https://trigger.dev/docs/self-hosting/kubernetes.md): Deploy Trigger.dev to Kubernetes with our official Helm chart - one command for evaluation, external datastores for production.
+- [Webapp image](https://trigger.dev/docs/self-hosting/webapp-image.md): Choose the image the webapp runs on: the default Debian image, the Alpine variant, or a build on a base image you provide.
+- [Database migrations](https://trigger.dev/docs/self-hosting/migrations.md): How a self-hosted webapp migrates PostgreSQL and ClickHouse when it starts, how replicas that start together take turns, and how to run migrations as a separate job.
 - [Self-hosting buffered tasks](https://trigger.dev/docs/self-hosting/buffered-tasks.md): Run buffered tasks on a self-hosted instance: check your object store and its permissions, add consumer processes, size them, and know what happens when a dependency fails or you turn the feature off.
 - [Security & vulnerability reporting](https://trigger.dev/docs/self-hosting/security.md): How to report security issues in Trigger.dev, our response targets, and how self-hosters receive security notices.
 - [Webapp](https://trigger.dev/docs/self-hosting/env/webapp.md): Environment variables for the webapp container.
@@ -327,7 +332,7 @@
 
 - [Trigger](https://trigger.dev/docs/management/tasks/trigger.md): Trigger a task by its identifier.
 - [Batch trigger](https://trigger.dev/docs/management/tasks/batch-trigger.md): Batch trigger tasks with up to 1,000 payloads with SDK 4.3.1+ (500 in prior versions).
-- [Trigger task batch](https://trigger.dev/docs/management/tasks/trigger-batch.md): Batch trigger a specific task with up to 1,000 payloads. All items in the batch run the same task.
+- [Trigger task batch](https://trigger.dev/docs/management/tasks/trigger-batch.md): Batch trigger a specific task with up to 100 payloads. All items in the batch run the same task. The request body can be at most 3MB. To trigger up to 1,000 items, use `batchTrigger()` in SDK 4.3.1+.
 
 ### API reference: Batches API
 
