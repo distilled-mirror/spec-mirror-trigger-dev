@@ -4,6 +4,7 @@
 
 ## For agents
 
+- Import from `@trigger.dev/sdk`. The `@trigger.dev/sdk/v3` path is deprecated.
 - [Full docs as one file](https://trigger.dev/docs/llms-full.txt), or one section at a time: [Documentation](https://trigger.dev/docs/llms-full/documentation.txt), [API reference](https://trigger.dev/docs/llms-full/api-reference.txt), [Guides & examples](https://trigger.dev/docs/llms-full/guides-examples.txt)
 - Any page as markdown: add `.md` to its URL, or send `Accept: text/markdown`
 - MCP server (search and read the docs): https://trigger.dev/docs/mcp

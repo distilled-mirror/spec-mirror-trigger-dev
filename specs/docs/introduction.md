@@ -33,6 +33,8 @@ related:
 
 Copy this prompt into your AI coding assistant from your app's directory:
 
+Fastest way to start
+
 ```text
 Bootstrap a Trigger.dev project: trigger.dev/SKILL.md
 ```
