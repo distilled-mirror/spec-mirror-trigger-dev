@@ -16,6 +16,7 @@
 ### Documentation: Getting started
 
 - [Trigger.dev docs](https://trigger.dev/docs/introduction.md): Build and run durable AI agents and workflows in TypeScript. Long-running tasks with retries, queues, webhooks, observability, and elastic scaling. Open source and self-hostable.
+- [Building with AI](https://trigger.dev/docs/building-with-ai.md): Tools and resources for building Trigger.dev projects with AI coding assistants.
 - [Quick start: add Trigger.dev to your project](https://trigger.dev/docs/quick-start.md): Set up Trigger.dev in your existing project in under 3 minutes. Install the SDK, create your first task, and trigger it from your code.
 - [Manual setup](https://trigger.dev/docs/manual-setup.md): How to manually setup Trigger.dev in your project.
 - [How Trigger.dev works](https://trigger.dev/docs/how-it-works.md): Understand how Trigger.dev runs durable AI agents and workflows.
@@ -105,9 +106,8 @@
 - [Connect to OpenRouter](https://trigger.dev/docs/oidc/openrouter.md): Exchange a Trigger.dev OIDC token for a short-lived OpenRouter access token, so your tasks call models without an OPENROUTER_API_KEY.
 - [Custom OIDC integrations](https://trigger.dev/docs/oidc/custom.md): Connect tasks to services without an official Trigger.dev OIDC integration.
 
-### Documentation: Building with AI
+### Documentation: AI coding assistants
 
-- [Building with AI: overview](https://trigger.dev/docs/building-with-ai.md): Tools and resources for building Trigger.dev projects with AI coding assistants.
 - [MCP servers](https://trigger.dev/docs/mcp-introduction.md): Connect AI assistants to Trigger.dev: the CLI MCP server for local development and deployment, the remote MCP server for monitoring, troubleshooting and managing your projects.
 - [MCP tools](https://trigger.dev/docs/mcp-tools.md): Tools of the Trigger.dev CLI MCP server, which the remote MCP server shares, with availability and confirmation marks.
 - [Remote MCP server](https://trigger.dev/docs/mcp-remote.md): Connect an AI assistant to Trigger.dev over HTTP to investigate runs, errors and queues, analyze usage, and manage resources, with confirmations your organization controls.

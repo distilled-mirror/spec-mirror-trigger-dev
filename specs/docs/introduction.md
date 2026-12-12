@@ -2,13 +2,16 @@
 title: "Trigger.dev docs"
 description: "Build and run durable AI agents and workflows in TypeScript. Long-running tasks with retries, queues, webhooks, observability, and elastic scaling. Open source and self-hostable."
 url: "https://trigger.dev/docs/introduction"
-last_updated: 2026-12-09
+last_updated: 2026-12-11
 section: "Documentation"
 group: "Getting started"
 related:
+  - title: "Building with AI"
+    url: "https://trigger.dev/docs/building-with-ai"
+    rel: next
   - title: "Quick start: add Trigger.dev to your project"
     url: "https://trigger.dev/docs/quick-start"
-    rel: next
+    rel: sibling
   - title: "Manual setup"
     url: "https://trigger.dev/docs/manual-setup"
     rel: sibling
@@ -26,7 +29,7 @@ related:
 
 - [Quick start](https://trigger.dev/docs/quick-start.md): Go from zero to your first task in 3 minutes.
 - [Build AI agents](https://trigger.dev/docs/ai-chat/overview.md): Durable, multi-turn agents with `chat.agent`, from your frontend to Slack and Linear.
-- [AI coding assistants](https://trigger.dev/docs/building-with-ai.md): Let Claude Code, Codex and other coding agents write correct Trigger.dev code with the MCP server, Skills and rules.
+- [Building with AI](https://trigger.dev/docs/building-with-ai.md): Let Claude Code, Codex and other coding agents write correct Trigger.dev code with the MCP server, Skills and rules.
 - [Guides & examples](https://trigger.dev/docs/guides/introduction.md): Frameworks like Next.js, worked example projects, and step-by-step how-to guides.
 
 ## Set up with AI
