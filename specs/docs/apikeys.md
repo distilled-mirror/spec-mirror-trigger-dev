@@ -2,7 +2,7 @@
 title: "API keys"
 description: "Authenticate backend requests with environment-specific API keys."
 url: "https://trigger.dev/docs/apikeys"
-last_updated: 2026-12-08
+last_updated: 2026-12-14
 section: "Documentation"
 group: "Fundamentals"
 related:
@@ -205,6 +205,14 @@ To remove access a key never uses, click **Narrow to what it used** in the key's
 ### When a key's access differs from its preset
 
 A key keeps the access it was created with. If a preset later grants more or less, keys created before the change don't follow it. When a preset now grants more than a key has, the API keys page marks the key with a dot after the preset name in the **Access** column. Click the key to see which areas the preset now grants, then click **Update to current preset** and **Save access** to update the key.
+
+## Duplicate a key
+
+To make another key with the same settings, open the key's menu on the API keys page and click **Duplicate**. The new key is created straight away, named after the original with "(copy)" added, and has the same access, selected tasks, note and allowed IP addresses.
+
+The new key has its own secret, shown once in a dialog as soon as the key is created: copy it before you click **Done**. Its expiration date isn't copied. The new key lasts as many days as the original was created to last, counted from today, so duplicating a 90-day key gives a key that expires in 90 days. A key that never expires gives a copy that never expires.
+
+Only active keys can be duplicated, not the root key or a revoked, expired or quarantined key. Duplicating needs permission to manage API keys in that environment.
 
 ## Expire and revoke keys
 
