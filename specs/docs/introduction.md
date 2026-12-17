@@ -21,6 +21,9 @@ related:
   - title: "Limits"
     url: "https://trigger.dev/docs/limits"
     rel: sibling
+  - title: "Security and compliance"
+    url: "https://trigger.dev/docs/security-and-compliance"
+    rel: sibling
 ---
 
 # Trigger.dev docs

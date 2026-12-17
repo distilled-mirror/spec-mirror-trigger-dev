@@ -21,6 +21,7 @@
 - [Manual setup](https://trigger.dev/docs/manual-setup.md): How to manually setup Trigger.dev in your project.
 - [How Trigger.dev works](https://trigger.dev/docs/how-it-works.md): Understand how Trigger.dev runs durable AI agents and workflows.
 - [Limits](https://trigger.dev/docs/limits.md): There are some hard and soft limits that you might hit.
+- [Security and compliance](https://trigger.dev/docs/security-and-compliance.md): Trigger.dev Cloud is SOC 2 Type II and GDPR compliant, and signs HIPAA Business Associate Agreements. Find our security controls, reports and legal agreements.
 
 ### Documentation: Agents
 
