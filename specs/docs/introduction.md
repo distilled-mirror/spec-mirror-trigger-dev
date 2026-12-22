@@ -42,7 +42,7 @@ Copy this prompt into your AI coding assistant from your app's directory:
 Fastest way to start
 
 ```text
-Bootstrap a Trigger.dev project: trigger.dev/SKILL.md
+Bootstrap a Trigger.dev project: https://trigger.dev/SKILL.md
 ```
 
 Your agent guides you through login, choosing or creating an organization and project, and running your first task locally. You authorize login yourself, and the agent asks when a choice is ambiguous.
